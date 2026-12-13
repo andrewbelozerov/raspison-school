@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-DAYGRID02-R2-candidate">
+<meta name="schedule-release" content="SCHOOL-INSTALL03-R1">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1317,7 +1317,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-DAYGRID02-R2"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-INSTALL03-R1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -2960,7 +2960,17 @@ function showShare(force=false,back=null){const p=node('div',null,'ds04-panel'),
 function showSetup(feedback=''){const app=window.App,s=app.state,info=durationInfo(s),p=node('div',null,'ds04-panel'),form=node('div',null,'m-intro-form'),hooks=node('div',null,'m-intro-hooks'),status=node('p',feedback,'m-status');status.setAttribute('role','status');let c,role=roleValue(s),minutes='',panel=null;const title=node('h3',mt(35),'m-intro-title');form.append(title);const rf=mfield(mt(3),'role','role',roleOpts(),role,v=>{role=v;renderHooks()});form.append(rf.r);const df=mfield(mt(5),'clock','duration',dOptions(info,'',true),'',v=>{if(panel){panel.remove();panel=null}if(v==='other'){minutes='';panel=customDuration(c,customHost,df,info,'',x=>{minutes=x;df.s.replaceChildren(...dOptions(info,x,true).map(([k,v])=>{const o=node('option',v);o.value=k;return o}));df.s.value=x;syncMChoice(df.s);panel.remove();panel=null;cta.disabled=false},()=>{df.s.value='';syncMChoice(df.s);panel.remove();panel=null;cta.disabled=true});}else minutes=v;cta.disabled=!minutes;});const customHost=node('div');form.append(df.r,customHost,node('p',info.max?mt(26):mt(42),'m-note'));const cta=mbutton(mt(36),()=>mSave(c,'duration',minutes,true,role),true);cta.disabled=true;df.s.disabled=!info.max;form.append(status,cta);p.append(form,hooks);const foot=node('footer',null,'m-footer');foot.append(signature());p.append(foot);
  function renderHooks(){hooks.replaceChildren();const data=app.introFacts(),items=[];if(role==='student'){if(Number.isInteger(data.wait))items.push(['calendar',mt(38,data.wait)]);else if(Number.isInteger(data.days))items.push(['calendar',mt(49,data.days)]);if(Number.isInteger(data.past))items.push(['chart',mt(39,data.past)]);}else{if(Number.isInteger(data.rest))items.push(['calendar',mt(40,data.rest)]);if(Number.isInteger(data.hours))items.push(['chart',({ru:'За год — {n} ч обучения. А сколько в других странах?',uk:'За рік — {n} год навчання. А скільки в інших країнах?',ka:'წელიწადში — {n} სთ სწავლა. რამდენია სხვა ქვეყნებში?'})[lang()].replace('{n}',String(data.hours))]);}for(const [ic,txt] of items){const el=node('div');el.append(mg(ic),node('span',txt));hooks.append(el);}}
  renderHooks();const d=menuDialog('Расписон',p,'intro');if(!d)return;c=mContext(d,p,status,true);return d;}
-function firstContact(pending){if(!pending||introPresented)return;const active=document.querySelector('dialog[open]');if(active){active.addEventListener('close',()=>firstContact(true),{once:true});return;}if(showSetup())introPresented=true;}
+function firstContact(pending){
+  if(!pending||introPresented)return;
+  let seen=false;const key='raspison.school.install.seen.v1';try{seen=localStorage.getItem(key)==='1'}catch{}
+  if(seen||standalone()||accepted||!secure||!(ios||android||navigator.userAgentData?.mobile))return beginSetup(pending);
+  const box=document.createElement('dialog'),w=document.createElement('m-install');
+  w.tabIndex=-1;w.autofocus=true;w.style.outline='none';box.setAttribute('aria-label','Расписон');box.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-height:none;max-width:none;border:0;padding:0;overflow:auto';
+  w.setAttribute('locale',lang());box.append(w);document.body.append(box);
+  function next(){if(!box.isConnected)return;window.removeEventListener('appinstalled',next);try{localStorage.setItem(key,'1')}catch{}box.close();box.remove();beginSetup(true)}
+  w.proceed=next;box.oncancel=e=>{e.preventDefault();next()};window.addEventListener('appinstalled',next);box.showModal()
+}
+function beginSetup(pending){if(!pending||introPresented)return;const active=document.querySelector('dialog[open]');if(active){active.addEventListener('close',()=>firstContact(true),{once:true});return;}if(showSetup())introPresented=true;}
 let introPresented=false;
 function menuControl(){const b=controlRole(button('',()=>{},'ds04-menu-control'),'C03');b.dataset.action='settings';b.setAttribute('aria-label',t('menu'));b.setAttribute('aria-haspopup','dialog');b.innerHTML='<svg class="control-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>';return b}
 async function persist(){if(!standalone()||persistAttempt)return;persistAttempt=true;try{if(typeof n.storage?.persisted==='function'&&await n.storage.persisted())return;if(typeof n.storage?.persist==='function')await n.storage.persist()}catch{}}
@@ -4072,7 +4082,36 @@ body:has(.menu04-surface[data-menu04=intro][open]) #app{visibility:hidden;}
 }
 </style>
 <style id="menu-foundation">@media(forced-colors:none){.schedule-dialog.ds04-dialog.menu04-surface,:root[data-theme=dark] .schedule-dialog.ds04-dialog.menu04-surface{--m-bg:var(--r2-bg);--m-fg:var(--r2-fg);--m-muted:var(--r2-muted);--m-layer:var(--r2-soft);--m-primary:var(--r2-primary);--m-primary-text:var(--r2-onPrimary)}} .schedule-dialog.ds04-dialog.menu04-surface[data-menu04=intro] .ed-head h2{font-size:1.25rem} .schedule-dialog.ds04-dialog.menu04-surface[data-menu04=intro]{box-shadow:none;border-color:transparent;border-radius:0}</style><style id="menu-validation">.schedule-dialog.ds04-dialog.menu04-surface input.m-input[aria-invalid=true]{border-color:var(--ctl-error)}.schedule-dialog.ds04-dialog.menu04-surface .m-note[data-validation=invalid]{color:var(--ctl-error)} @media(forced-colors:active){.schedule-dialog.ds04-dialog.menu04-surface .m-note[data-validation=invalid]{color:CanvasText}}</style><style id="recovery02-contract">:root[lang="ka"] .menu04-surface .m-row-label{font-size:1.0625rem}
-@container(max-width:12rem){.menu04-surface[data-menu04=intro] .ed-head h2{grid-row:1}}</style></head>
+@container(max-width:12rem){.menu04-surface[data-menu04=intro] .ed-head h2{grid-row:1}}</style><script>(()=>{
+const [title,sub,icon]=["Расписон", "6 класс · 2026/27", "./icons/apple-touch-icon-db3c7a6275e9.png"];
+const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
+let device=ios?'iPhone':'Android',promptEvent;
+const lang=document.documentElement.lang.slice(0,2);
+const t={
+ ru:['Установка на телефон','Продолжить в браузере','Установить','В Safari нажмите «Поделиться».','Выберите «На экран Домой».','Если есть переключатель «Открывать как веб-приложение», включите его. Нажмите «Добавить».','В Chrome откройте меню ⋮.','Выберите «Добавить на главный экран» или «Установить приложение».','Подтвердите установку.'],
+ uk:['Встановлення на телефон','Продовжити в браузері','Встановити','У Safari натисніть «Поділитися».','Виберіть «На початковий екран».','Увімкніть «Відкривати як вебзастосунок», якщо доступно. Натисніть «Додати».','У Chrome відкрийте меню ⋮.','Виберіть «Додати на головний екран» або «Встановити застосунок».','Підтвердьте встановлення.'],
+ ka:['ტელეფონზე დაყენება','ბრაუზერში გაგრძელება','დაყენება','Safari-ში დააჭირეთ „გაზიარებას“.','აირჩიეთ „მთავარ ეკრანზე დამატება“.','თუ შესაძლებელია, ჩართეთ ვებაპად გახსნა და დააჭირეთ „დამატებას“.','Chrome-ში გახსენით მენიუ ⋮.','აირჩიეთ მთავარ ეკრანზე დამატება ან აპის დაყენება.','დაადასტურეთ დაყენება.']
+};
+addEventListener('beforeinstallprompt',e=>{promptEvent=e;document.querySelector('m-install')?.sync()});
+class Install extends HTMLElement{
+ connectedCallback(){
+ if(this.shadowRoot)return;
+ const l=this.getAttribute('locale')||lang,a=t[l]||t.ru,r=this.attachShadow({mode:'open'});
+ r.innerHTML=`<style>
+ :host{display:block;width:100%;background:var(--bg);--bg:#fff;--fg:#0d0d0d;--mut:#5d5d5d;--soft:#f3f3f3;color:var(--fg);font:400 1rem/1.42 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+ @media(prefers-color-scheme:dark){:host{--bg:#212121;--fg:#fff;--soft:#303030;--mut:#b4b4b4}}
+ *{box-sizing:border-box;min-width:0}main{margin:auto;max-width:440px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:safe center;padding:max(22px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom))}
+ header{display:flex;gap:16px;align-items:center;margin-bottom:30px}img{width:60px;border-radius:22%;flex:none}h1,h2,p{margin:0}h1{font-size:1.375rem;line-height:1.25;letter-spacing:-.035em;font-weight:600}p{font-size:.875rem;color:var(--mut);margin-top:4px}h2{font-size:1.0625rem;letter-spacing:-.025em;margin-bottom:12px;font-weight:600}div.tabs{display:flex;background:var(--soft);border-radius:26px;padding:4px;flex-wrap:wrap}button{cursor:pointer;min-height:44px;color:inherit;font:inherit;border:0;background:none;border-radius:26px;padding:8px 12px}button:focus-visible{outline:2px solid currentColor;outline-offset:3px}.tabs button{flex:1 1 max-content;font-size:.9375rem}[aria-pressed=true]{background:var(--bg);font-weight:500;box-shadow:0 1px 3px #0001}ol{margin:4px 0 26px;padding:0;list-style:none;counter-reset:n}li{display:flex;gap:12px;margin-top:12px;font-size:.9375rem}li:before{counter-increment:n;content:counter(n);background:var(--soft);min-width:1.45rem;height:1.45rem;text-align:center;font-size:.8125rem;line-height:1.45rem;border-radius:50%;font-weight:500}main>button{min-height:48px;font-weight:500}#native,#native[hidden]+button{background:var(--fg);color:var(--bg);outline-color:var(--fg)}button:active{opacity:.7}
+ </style><main><header><img src="${icon}" alt=""><div><h1>${title}</h1><p>${l==='uk'?'6 клас · 2026/27':l==='ka'?'მე-6 კლასი · 2026/27':sub}</p></div></header><h2>${a[0]}</h2><div class="tabs"><button>iPhone</button><button>Android</button></div><ol aria-live="polite"></ol><button id="native" hidden>${a[2]}</button><button id="go">${a[1]}</button></main>`;
+ const tabs=r.querySelectorAll('.tabs button'),native=r.querySelector('#native');
+ this.sync=()=>{tabs.forEach(b=>b.setAttribute('aria-pressed',String(device===b.textContent)));let start=device==='iPhone'?3:6;r.querySelector('ol').innerHTML=a.slice(start,start+3).map(x=>'<li>'+x+'</li>').join('');native.hidden=!(device==='Android'&&promptEvent)};
+ tabs.forEach(b=>b.onclick=()=>{device=b.textContent;this.sync()});this.sync();
+ native.onclick=async()=>{let e=promptEvent;if(!e)return;promptEvent=null;try{await e.prompt();await e.userChoice}catch{}finally{this.sync()}};
+ r.querySelector('#go').onclick=()=>this.proceed?.()
+ }}
+customElements.define('m-install',Install)
+})();
+</script></head>
 <body>
 <div class="ios-status-surface" aria-hidden="true"></div>
 <main id="app"></main>
