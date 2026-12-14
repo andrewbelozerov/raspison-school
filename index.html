@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-INSTALL03-R1">
+<meta name="schedule-release" content="SCHOOL-MF05-P02-R1">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1317,7 +1317,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-INSTALL03-R1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-MF05-P02-R1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -2821,9 +2821,9 @@ function data(){return {title:'Расписон',text:t('message'),url:address}}
 let deferred=null,modernFailed=false,busy=false,accepted=false,persistAttempt=false,shareBusy=false;
 function routeNow(){return standalone()||accepted?'standalone':secure&&typeof n.install==='function'&&!modernFailed?'modern':deferred?'prompt':'manual'}
 function installLabel(){return routeNow()==='manual'?t('howInstall'):t('install')}
-function update(){for(const b of document.querySelectorAll('[data-menu-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;b.querySelector('.m-link-text').textContent=routeNow()==='manual'?t('howInstall'):mt(48);mlinkSignal(b,routeNow()==='manual'?'child':'command');}for(const b of document.querySelectorAll('[data-ds04-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;b.textContent=installLabel();}}
+function update(){for(const b of document.querySelectorAll('[data-menu-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;b.querySelector('.m-link-text').textContent=t('howInstall');mlinkSignal(b,'child');}for(const b of document.querySelectorAll('[data-ds04-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;b.textContent=installLabel();}}
 window.addEventListener('beforeinstallprompt',e=>{if(!secure)return;e.preventDefault();deferred=e;update()});
-window.addEventListener('appinstalled',()=>{accepted=true;deferred=null;update()});
+window.addEventListener('appinstalled',()=>{accepted=true;deferred=null;update();if(document.querySelector('dialog[open][data-menu04=install]'))showMenu(false)});
 matchMedia('(display-mode: standalone)').addEventListener?.('change',()=>{update();if(standalone())persist()});
 const icons={calendar:'<rect x="4" y="7" width="24" height="21" rx="2"/><path d="M4 13h24M10 4v6M22 4v6"/>',clock:'<circle cx="16" cy="16" r="12"/><path d="M16 8v9l6 3"/>',note:'<path d="M7 3h14l5 5v21H7zM21 3v6h5M11 15h11M11 20h11"/>',chart:'<path d="M4 4v24h24M10 24v-8M17 24V9M24 24V5"/>',share:'<path d="M6 12H4v14h24V12h-2M16 19V2m-5 5 5-5 5 5"/>',plus:'<rect x="4" y="4" width="24" height="24" rx="4"/><path d="M16 9v14M9 16h14"/>',check:'<path d="m6 16 7 7L27 9"/>',toggle:'<rect x="3" y="9" width="26" height="14" rx="7"/><circle cx="22" cy="16" r="4"/>',menu:'<circle cx="16" cy="6" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="26" r="2"/>',browser:'<circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4q-12 12 0 24M16 4q12 12 0 24"/>',qr:'<path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h4v4h-4zM25 25h4v4h-4zM25 19h4M19 25v4"/>'};
 function glyph(k){const s=node('span',null,'ds04-glyph');s.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';return s}
@@ -2872,7 +2872,17 @@ function mOwner(d){const signal=d?._menuAbort?.signal,head=d?.firstElementChild;
 function mLocked(c){return c&&['writing','reconciling','unknown','failed'].includes(c.phase);}
 function mPhase(c,phase){c.phase=phase;}
 function section(p,label){const g=node('section',null,'m-section');if(label)g.append(node('div',label,'m-label'));p.append(g);return g;}
-function menuDialog(title,p,kind,back=null){const d=dialog(title,p,back);if(!d)return null;d.classList.add('menu04-surface');d.dataset.menu04=kind;if(kind==='intro'){d.querySelector('h2').append(node('span',mt(37),'m-subtitle'));d.querySelector('.ds04-close').remove();d.querySelector('h2').tabIndex=-1;d.querySelector('h2').focus({preventScroll:true});}watchMChoices(d);return d;}
+function menuDialog(title,p,kind,back=null){const d=dialog(title,p,back);if(!d)return null;d.classList.add('menu04-surface');d.dataset.menu04=kind;d.oncancel=back?e=>{e.preventDefault();if(!mActive?.dirty&&!mLocked(mActive))back();else d.querySelector(".ds04-close")?.click()}:null;if(kind==='intro'){d.querySelector('h2').append(node('span',mt(37),'m-subtitle'));d.querySelector('.ds04-close').remove();d.querySelector('h2').tabIndex=-1;d.querySelector('h2').focus({preventScroll:true});}watchMChoices(d);
+ if(kind!=='intro'){
+   d.querySelector('.ds04-back')?.focus({preventScroll:true});
+   d.addEventListener('keydown',e=>{
+     if(e.key!=='Tab'||e.altKey||e.ctrlKey||e.metaKey)return;
+     const items=[...d.querySelectorAll('button,select,input,textarea,a[href],[tabindex]')].filter(x=>x.tabIndex>=0&&!x.disabled&&x.getClientRects().length);
+     const first=items[0],last=items.at(-1);
+     if(first&&document.activeElement===(e.shiftKey?first:last)){e.preventDefault();(e.shiftKey?last:first).focus()}
+   },{signal:d._menuAbort.signal});
+ }
+ return d;}
 function durationInfo(state){const r=Model.referenceDeparture(state,CALENDAR);return {value:r.status==='valid'?String(r.bufferMinutes):'',max:r.referenceStart?Number(r.referenceStart.slice(0,2))*60+Number(r.referenceStart.slice(3)):0};}
 function timeFor(state,minutes){const {max}=durationInfo(state),v=Number(minutes);if(!/^\d+$/.test(String(minutes))||!Number.isInteger(v)||v<1||v>max)throw Error('invalid duration');const m=max-v;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
 function dOptions(info,value,initial=false){const v=[...new Set([...Array.from({length:12},(_,i)=>(i+1)*5),Number(info.value),Number(value)])].filter(x=>x>0&&x<=info.max).sort((a,b)=>a-b).map(x=>[String(x),x+' '+mt(25)]);return [...((initial||!value)?[['',mt(24)]]:[]),...v,['other',mt(23)]];}
@@ -2949,9 +2959,12 @@ function showMenu(forceFallback=false,focusKey=null,feedback=''){
  field(b,mt(6),'numbers','num',[['school','0, 1, 2…'],['student','1, 2, 3…']],pref.numbering||'school',v=>mSave(c,'num',v));
  function go(target){if(!mIsOwner(c)||mLocked(c)||c.dirty)return;c.d.close();app.menuRoute(target);}
  if(pref.adultMode){r.append(mlink(mt(14),'calendar',()=>go('calendar'),'calendar'),mlink(mt(15),'chart',()=>go('year'),'year'));}else{r.append(mlink(mt(12),'calendar',()=>go('year'),'year'));if(app.hasSubjects())r.append(mlink(mt(13),'chart',()=>go('subjects'),'subjects'));}
- if(secure){z.append(mlink(mt(16),'share',()=>showShare(false,()=>showMenu(false,'share')),'share','child'));if(routeNow()!=='standalone'){const i=mlink(routeNow()==='manual'?t('howInstall'):mt(48),'download',()=>install(false,()=>showMenu(false,'install')),'install',routeNow()==='manual'?'child':'command');i.dataset.menuInstall='';z.append(i);}}
+ const lang=document.documentElement.lang.slice(0,2),settingsName=({uk:'Параметри',ka:'პარამეტრები'})[lang]||'Параметры';
+ if(secure){z.append(mlink(lang==='ru'?'Поделиться приложением':mt(16),'share',()=>showShare(false,()=>showMenu(false,'share')),'share','child'));if(routeNow()!=='standalone'){const i=mlink(t('howInstall'),'download',()=>{const guide=document.createElement('m-install');guide.setAttribute('manual','');guide.setAttribute('locale',document.documentElement.lang);const panel=node('div',null,'ds04-panel');panel.append(guide);menuDialog(t('howInstall'),panel,'install',()=>showMenu(false,'install'))},'install','child');i.dataset.menuInstall='';z.append(i);}}
  if(!z.children.length)z.remove();const foot=node('footer',null,'m-footer');foot.append(signature(),node('span',document.querySelector('meta[name="ds04-release"]').content));p.append(status,foot);
- const d=menuDialog('Расписон',p,'root');if(!d)return;c=mContext(d,p,status);language.bindRegister();if(focusKey)d.querySelector('[data-field="'+focusKey+'"],[data-menu-key="'+focusKey+'"]')?.focus({preventScroll:true});return d;
+ const prefs=['prefs','lang','theme','role','duration','num'].includes(focusKey);
+ if(prefs){r.remove();z.remove()}else{a.remove();b.remove();p.prepend(mlink(settingsName,'lang',()=>showMenu(false,'prefs'),'prefs-back','child'))}
+ const d=menuDialog(prefs?settingsName:'Расписон',p,prefs?'prefs':'root',prefs?()=>showMenu(false,'prefs-back'):null);if(!d)return;c=mContext(d,p,status);language.bindRegister();(d.querySelector('.ds04-back')||p.querySelector('.m-link'))?.focus({preventScroll:true});if(focusKey)d.querySelector('[data-field="'+focusKey+'"],[data-menu-key="'+focusKey+'"]')?.focus({preventScroll:true});return d;
 }
 function lockDraft(c,panel,cancel){c.dirty=true;for(const e of c.d.querySelectorAll('button,select,input'))if(!panel.contains(e)&&!e.classList.contains('ds04-close'))e.disabled=true;const close=c.d.querySelector('.ds04-close');const ask=()=>{if(mLocked(c))return;let confirm=panel.querySelector('.m-discard');if(confirm)return;confirm=node('div',null,'m-discard m-editor');confirm.append(node('p',mt(44),'m-note'));const a=node('div',null,'m-actions');a.append(mbutton(mt(45),()=>confirm.remove()),mbutton(mt(46),()=>{c.dirty=false;c.d.close()},true));confirm.append(a);panel.append(confirm);};c.discard=ask;close.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();ask();},true);}
 function showShare(force=false,back=null){const p=node('div',null,'ds04-panel'),status=node('p',null,'m-status');status.setAttribute('role','status');if(!address){p.append(node('p',mt(22),'m-note'));return menuDialog(mt(16),p,'share',back)}
@@ -2963,11 +2976,11 @@ function showSetup(feedback=''){const app=window.App,s=app.state,info=durationIn
 function firstContact(pending){
   if(!pending||introPresented)return;
   let seen=false;const key='raspison.school.install.seen.v1';try{seen=localStorage.getItem(key)==='1'}catch{}
-  if(seen||standalone()||accepted||!secure||!(ios||android||navigator.userAgentData?.mobile))return beginSetup(pending);
+  if(seen||standalone()||accepted||!secure||!window.P02?.first())return beginSetup(pending);
   const box=document.createElement('dialog'),w=document.createElement('m-install');
   w.tabIndex=-1;w.autofocus=true;w.style.outline='none';box.setAttribute('aria-label','Расписон');box.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-height:none;max-width:none;border:0;padding:0;overflow:auto';
   w.setAttribute('locale',lang());box.append(w);document.body.append(box);
-  function next(){if(!box.isConnected)return;window.removeEventListener('appinstalled',next);try{localStorage.setItem(key,'1')}catch{}box.close();box.remove();beginSetup(true)}
+  function next(){if(!box.isConnected)return;P02.mark();window.removeEventListener('appinstalled',next);try{localStorage.setItem(key,'1')}catch{}box.close();box.remove();beginSetup(true)}
   w.proceed=next;box.oncancel=e=>{e.preventDefault();next()};window.addEventListener('appinstalled',next);box.showModal()
 }
 function beginSetup(pending){if(!pending||introPresented)return;const active=document.querySelector('dialog[open]');if(active){active.addEventListener('close',()=>firstContact(true),{once:true});return;}if(showSetup())introPresented=true;}
@@ -4083,35 +4096,101 @@ body:has(.menu04-surface[data-menu04=intro][open]) #app{visibility:hidden;}
 </style>
 <style id="menu-foundation">@media(forced-colors:none){.schedule-dialog.ds04-dialog.menu04-surface,:root[data-theme=dark] .schedule-dialog.ds04-dialog.menu04-surface{--m-bg:var(--r2-bg);--m-fg:var(--r2-fg);--m-muted:var(--r2-muted);--m-layer:var(--r2-soft);--m-primary:var(--r2-primary);--m-primary-text:var(--r2-onPrimary)}} .schedule-dialog.ds04-dialog.menu04-surface[data-menu04=intro] .ed-head h2{font-size:1.25rem} .schedule-dialog.ds04-dialog.menu04-surface[data-menu04=intro]{box-shadow:none;border-color:transparent;border-radius:0}</style><style id="menu-validation">.schedule-dialog.ds04-dialog.menu04-surface input.m-input[aria-invalid=true]{border-color:var(--ctl-error)}.schedule-dialog.ds04-dialog.menu04-surface .m-note[data-validation=invalid]{color:var(--ctl-error)} @media(forced-colors:active){.schedule-dialog.ds04-dialog.menu04-surface .m-note[data-validation=invalid]{color:CanvasText}}</style><style id="recovery02-contract">:root[lang="ka"] .menu04-surface .m-row-label{font-size:1.0625rem}
 @container(max-width:12rem){.menu04-surface[data-menu04=intro] .ed-head h2{grid-row:1}}</style><script>(()=>{
-const [title,sub,icon]=["Расписон", "6 класс · 2026/27", "./icons/apple-touch-icon-db3c7a6275e9.png"];
-const ios=/iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1);
-let device=ios?'iPhone':'Android',promptEvent;
-const lang=document.documentElement.lang.slice(0,2);
+const [title,sub,icon,key]=["Расписон", "Расписание и подготовка к урокам", "./icons/apple-touch-icon-db3c7a6275e9.png", "raspison.school.install.seen.v1"];
+const ua=navigator.userAgent,ipad=/iPad/.test(ua)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/i.test(ua);
+const embedded=/FBAN|FBAV|Instagram|Telegram|; wv\)|MicroMessenger/i.test(ua);
+let seen=false,installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches,request=null,busy=false;
+function read(){for(const name of ['localStorage','sessionStorage'])try{if(window[name].getItem(key)==='1')return true}catch{}return seen}
+function mark(){seen=true;for(const name of ['localStorage','sessionStorage'])try{window[name].setItem(key,'1');break}catch{}}
+window.P02={first:()=>!installed&&!read()&&!embedded&&(ios||android),mark,installed:()=>installed};
+const sync=()=>document.querySelectorAll('m-install').forEach(x=>x.sync?.());
+addEventListener('beforeinstallprompt',e=>{if(!embedded&&!installed){e.preventDefault();request=e;sync()}});
+addEventListener('appinstalled',()=>{installed=true;mark();request=null;sync();document.querySelector('m-install:not([manual])')?.proceed?.()});
+addEventListener('storage',e=>{if(e.key===key&&e.newValue==='1'){request=null;sync();document.querySelector('m-install:not([manual])')?.proceed?.()}});
 const t={
- ru:['Установка на телефон','Продолжить в браузере','Установить','В Safari нажмите «Поделиться».','Выберите «На экран Домой».','Если есть переключатель «Открывать как веб-приложение», включите его. Нажмите «Добавить».','В Chrome откройте меню ⋮.','Выберите «Добавить на главный экран» или «Установить приложение».','Подтвердите установку.'],
+ ru:['Установка на телефон','Продолжить в браузере','Установить','В Safari нажмите «Поделиться». Если кнопки нет, откройте меню страницы.','Выберите «На экран Домой».','Если есть переключатель «Открывать как веб-приложение», включите его. Нажмите «Добавить».','В Chrome откройте меню ⋮.','Выберите «Добавить на главный экран», затем «Установить», если доступно.','Подтвердите установку.'],
  uk:['Встановлення на телефон','Продовжити в браузері','Встановити','У Safari натисніть «Поділитися».','Виберіть «На початковий екран».','Увімкніть «Відкривати як вебзастосунок», якщо доступно. Натисніть «Додати».','У Chrome відкрийте меню ⋮.','Виберіть «Додати на головний екран» або «Встановити застосунок».','Підтвердьте встановлення.'],
  ka:['ტელეფონზე დაყენება','ბრაუზერში გაგრძელება','დაყენება','Safari-ში დააჭირეთ „გაზიარებას“.','აირჩიეთ „მთავარ ეკრანზე დამატება“.','თუ შესაძლებელია, ჩართეთ ვებაპად გახსნა და დააჭირეთ „დამატებას“.','Chrome-ში გახსენით მენიუ ⋮.','აირჩიეთ მთავარ ეკრანზე დამატება ან აპის დაყენება.','დაადასტურეთ დაყენება.']
 };
-addEventListener('beforeinstallprompt',e=>{promptEvent=e;document.querySelector('m-install')?.sync()});
 class Install extends HTMLElement{
  connectedCallback(){
  if(this.shadowRoot)return;
- const l=this.getAttribute('locale')||lang,a=t[l]||t.ru,r=this.attachShadow({mode:'open'});
- r.innerHTML=`<style>
- :host{display:block;width:100%;background:var(--bg);--bg:#fff;--fg:#0d0d0d;--mut:#5d5d5d;--soft:#f3f3f3;color:var(--fg);font:400 1rem/1.42 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
- @media(prefers-color-scheme:dark){:host{--bg:#212121;--fg:#fff;--soft:#303030;--mut:#b4b4b4}}
- *{box-sizing:border-box;min-width:0}main{margin:auto;max-width:440px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:safe center;padding:max(22px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom))}
- header{display:flex;gap:16px;align-items:center;margin-bottom:30px}img{width:60px;border-radius:22%;flex:none}h1,h2,p{margin:0}h1{font-size:1.375rem;line-height:1.25;letter-spacing:-.035em;font-weight:600}p{font-size:.875rem;color:var(--mut);margin-top:4px}h2{font-size:1.0625rem;letter-spacing:-.025em;margin-bottom:12px;font-weight:600}div.tabs{display:flex;background:var(--soft);border-radius:26px;padding:4px;flex-wrap:wrap}button{cursor:pointer;min-height:44px;color:inherit;font:inherit;border:0;background:none;border-radius:26px;padding:8px 12px}button:focus-visible{outline:2px solid currentColor;outline-offset:3px}.tabs button{flex:1 1 max-content;font-size:.9375rem}[aria-pressed=true]{background:var(--bg);font-weight:500;box-shadow:0 1px 3px #0001}ol{margin:4px 0 26px;padding:0;list-style:none;counter-reset:n}li{display:flex;gap:12px;margin-top:12px;font-size:.9375rem}li:before{counter-increment:n;content:counter(n);background:var(--soft);min-width:1.45rem;height:1.45rem;text-align:center;font-size:.8125rem;line-height:1.45rem;border-radius:50%;font-weight:500}main>button{min-height:48px;font-weight:500}#native,#native[hidden]+button{background:var(--fg);color:var(--bg);outline-color:var(--fg)}button:active{opacity:.7}
- </style><main><header><img src="${icon}" alt=""><div><h1>${title}</h1><p>${l==='uk'?'6 клас · 2026/27':l==='ka'?'მე-6 კლასი · 2026/27':sub}</p></div></header><h2>${a[0]}</h2><div class="tabs"><button>iPhone</button><button>Android</button></div><ol aria-live="polite"></ol><button id="native" hidden>${a[2]}</button><button id="go">${a[1]}</button></main>`;
- const tabs=r.querySelectorAll('.tabs button'),native=r.querySelector('#native');
- this.sync=()=>{tabs.forEach(b=>b.setAttribute('aria-pressed',String(device===b.textContent)));let start=device==='iPhone'?3:6;r.querySelector('ol').innerHTML=a.slice(start,start+3).map(x=>'<li>'+x+'</li>').join('');native.hidden=!(device==='Android'&&promptEvent)};
- tabs.forEach(b=>b.onclick=()=>{device=b.textContent;this.sync()});this.sync();
- native.onclick=async()=>{let e=promptEvent;if(!e)return;promptEvent=null;try{await e.prompt();await e.userChoice}catch{}finally{this.sync()}};
- r.querySelector('#go').onclick=()=>this.proceed?.()
+ const l=this.getAttribute('locale')||document.documentElement.lang.slice(0,2),a=t[l]||t.ru;
+ const manual=this.hasAttribute('manual'),other=embedded||(!ios&&!android);
+ let apple=ios;
+ const root=this.attachShadow({mode:'open'});
+ root.innerHTML=`<style>
+ :host{display:block;width:100%;color:var(--ink);--ink:#141414;--paper:white;--mut:#606060;--soft:#f2f2f2;background:var(--paper);font:400 1rem/1.42 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
+ :host([manual]){--paper:transparent;--ink:inherit;color:inherit;padding:4px}
+ @media(prefers-color-scheme:dark){:host{--ink:white;--paper:#212121;--mut:#bbb;--soft:#393939}}
+ *{box-sizing:border-box;min-width:0}main{margin:auto;max-width:440px;min-height:100dvh;display:flex;flex-direction:column;justify-content:safe center;padding:max(20px,env(safe-area-inset-top)) 22px max(20px,env(safe-area-inset-bottom))}
+ header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:26px}header div{flex:1 1 12rem}img{width:56px;border-radius:22%;flex:none}h1,h2,p{margin:0}h1{font-size:1.375rem;line-height:1.25;letter-spacing:-.03em;font-weight:600}p{font-size:.9375rem;margin-top:6px}header p{color:var(--mut)}h2{font-size:1.0625rem;margin-bottom:12px;font-weight:600}
+ .tabs{display:flex;background:color-mix(in srgb,currentColor 7%,transparent);border-radius:24px;padding:4px;flex-wrap:wrap;gap:2px}
+ ol{margin:12px 0 8px;padding:0;list-style:none;counter-reset:n}li{display:flex;gap:12px;margin:12px 0;font-size:.9375rem}li:before{counter-increment:n;content:counter(n);background:color-mix(in srgb,currentColor 8%,transparent);flex:none;width:1.5rem;height:1.5rem;text-align:center;font-size:.8125rem;line-height:1.5rem;border-radius:50%}
+ :host(:not([manual])) .actions{position:sticky;bottom:0;padding-block:8px;background:var(--paper);margin-top:4px}
+ code{display:block;font:inherit;user-select:all;margin:14px 0;overflow-wrap:anywhere}
+ </style>`+(manual?'':'<main><header><img alt="" src="'+icon+'"><div><h1>'+title+'</h1><p>'+sub+'</p></div></header><h2>'+(ipad&&l==='ru'?'Установка на iPad':a[0])+'</h2>')+
+ (other?'<p></p><code></code><slot name="copy"></slot>':'<div class="tabs"><slot name="tabs"></slot></div><ol aria-live="polite"></ol>')+
+ '<div class="actions"><slot name="go"></slot><slot name="native"></slot></div><p role="status"></p>'+(manual?'':'</main>');
+ const btn=(slot,text,fn)=>{
+ const b=document.createElement('button');b.type='button';b.slot=slot;b.textContent=text;b.onclick=fn;
+ b.style.cssText='display:block;cursor:pointer;min-height:44px;color:inherit;font:500 .9375rem/1.35 system-ui;width:100%;min-width:0;border:0;background:transparent;border-radius:24px;padding:9px 12px;white-space:normal;overflow-wrap:anywhere;'+(slot==='tabs'?'flex:1 1 max-content;width:auto;':'margin:5px 0;min-height:48px;');
+ this.append(b);return b};
+ const status=root.querySelector('[role=status]');
+ const tabs=other?[]:['iPhone / iPad','Android'].map((label,i)=>btn('tabs',label,()=>{apple=i===0;this.sync()}));
+ if(other){
+ const link='https://andrewbelozerov.github.io/'+'raspison-school'+'/';
+ root.querySelector('p').textContent=embedded?'Откройте ссылку в '+(ios?'Safari':'Chrome')+'.':'Чтобы установить приложение на телефон, откройте на нём эту ссылку.';
+ root.querySelector('code').textContent=link;
+ btn('copy','Скопировать ссылку',async()=>{try{await navigator.clipboard.writeText(link);status.textContent='Ссылка скопирована'}catch{status.textContent='Выделите адрес и скопируйте его вручную.'}});
+ }
+ if(!manual){const go=btn('go',a[1],()=>{mark();this.proceed?.()});go.style.background='var(--ink)';go.style.color='var(--paper)'}
+ const native=btn('native',a[2],async()=>{
+ if(!request||busy||installed||embedded||ios||apple)return;
+ const e=request;request=null;busy=true;native.disabled=true;
+ try{const res=await e.prompt(),choice=await(e.userChoice||res);
+ if(choice?.outcome==='accepted'||choice?.outcome==='dismissed'){mark();if(choice.outcome==='accepted'&&!manual)this.proceed?.()}
+ }catch{status.textContent='Используйте инструкцию выше.'}finally{busy=false;native.disabled=false;this.sync()}
+ });
+ this.sync=()=>{
+ tabs.forEach((b,i)=>{const on=apple===(i===0);b.setAttribute('aria-pressed',String(on));b.style.background=on?'color-mix(in srgb, currentColor 13%, transparent)':'transparent';b.style.fontWeight=on?'600':'400'});
+ if(!other){const start=apple?3:6;root.querySelector('ol').innerHTML=a.slice(start,start+3).map(x=>'<li>'+x+'</li>').join('')}
+ const visible=request&&!busy&&!installed&&!embedded&&!ios&&!apple;
+ native.style.display=visible||(!manual&&android)?'block':'none';native.style.visibility=visible?'visible':'hidden';native.disabled=!visible;
+ };
+ this.sync()
  }}
 customElements.define('m-install',Install)
 })();
-</script></head>
+</script><style>
+:root{--mf-top:env(safe-area-inset-top,0px);--mf-x:max(calc(50% - 464px),calc(16px + max(env(safe-area-inset-right,0px),env(safe-area-inset-left,0px))));--mf-h:calc(52px + var(--mf-top));scroll-padding-top:var(--mf-h)}
+body dialog[data-menu04=root]{border-radius:20px!important;overscroll-behavior:contain;container-type:inline-size}
+body dialog[data-menu04=root] .m-link{height:auto!important;min-height:48px!important;padding:10px 8px!important;gap:12px!important;font:400 1rem/1.375 system-ui!important;white-space:normal!important;text-align:left}
+body dialog[data-menu04=root] .m-link svg{width:22px;height:22px;stroke-width:1.75}
+@container (max-width:19rem){body dialog[data-menu04=root] .m-link{display:flex!important;padding-inline:2px!important;justify-content:flex-start!important}body dialog[data-menu04=root] .m-link svg{display:none!important}}
+body dialog[data-menu04=root] footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.75rem;overflow-wrap:anywhere}
+
+body #app .shell-head{position:relative!important;display:block!important;height:auto!important;padding:var(--mf-h) 0 0!important;transform:none!important;z-index:40}
+.shell-head:before{content:"";position:fixed;inset:0 0 auto;height:var(--mf-h);background:var(--bg,Canvas);z-index:1}
+body #app .shell-head .ds04-menu-control,body #app .shell-head .head-tools{position:fixed!important;top:calc(4px + var(--mf-top))!important;right:var(--mf-x)!important;left:auto!important;width:44px!important;height:44px!important;margin:0!important;z-index:3}
+body #app .shell-head .head-tools{left:var(--mf-x)!important;right:auto!important;width:auto!important;display:flex!important}
+body #app .calendar-head{margin:auto}
+body #app .shell-head.inline-month .calendar-head{position:fixed;top:var(--mf-top);height:52px;left:var(--month-left);right:calc(var(--mf-x) + 52px);z-index:2}
+body #app .shell-head.inline-month{padding-bottom:0!important;min-height:var(--mf-h)!important}
+body #app .shell-head .context-date{width:max-content;flex:none;max-width:calc(100% - 88px);margin-inline:auto}
+
+body dialog.menu04-surface[open]:not([data-menu04="intro"]){position:fixed!important;inset:calc(var(--mf-h) + 2px) var(--mf-x) auto auto!important;transform:none!important;margin:0!important;width:min(22rem,100% - 2 * var(--mf-x))!important;max-height:calc(100dvh - var(--mf-h) - 12px)!important;height:auto!important;border-radius:20px!important;overflow:auto!important}
+body dialog.menu04-surface[open]:not([data-menu04="intro"]) .ds04-close{position:fixed!important;inset:calc(var(--mf-top) + 4px) var(--mf-x) auto auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;background:var(--m-bg)!important;margin:0!important;z-index:10}
+body dialog.menu04-surface[open]:not([data-menu04="intro"])::backdrop{background:rgba(0,0,0,.13)}
+body dialog[data-menu04=root] .ed-head h2{display:none}
+body dialog[data-menu04=root] .ed-head{height:0!important;min-height:0!important;padding:0!important;border:0}
+body dialog[data-menu04=root] .m-footer{display:flex!important;flex-direction:row-reverse}
+body dialog[data-menu04=root] .ed-head{margin:0!important}
+body dialog[data-menu04=root] .ed-body{gap:4px!important}
+body dialog[data-menu04=root] .m-link-text{overflow-wrap:anywhere!important}
+body dialog[data-menu04=root]{padding:8px!important}
+@container(max-width:19rem){body dialog[data-menu04=root] .m-icon{display:none!important}}
+</style><style>main.setup:has(m-install){display:block;padding:0;margin:0;width:100%;max-width:none}m-install[manual]{display:block}</style></head>
 <body>
 <div class="ios-status-surface" aria-hidden="true"></div>
 <main id="app"></main>
@@ -6105,6 +6184,24 @@ globalThis.Editor = (() => {
     return days;
   }
   // One calendar context; no repeated full date or persistent instructions.
+  // Measure the real localized date and actions before sharing the top row.
+  let headerObserver;
+  function arrangeMonth(h,tools,calendar,title,settings){
+    headerObserver?.disconnect();
+    if(!settings || !window.ResizeObserver)return;
+    const update=()=>{
+      if(!h.isConnected)return;
+      const left=Math.ceil(tools.getBoundingClientRect().right)+8;
+      const room=settings.getBoundingClientRect().left-8-left;
+      const range=document.createRange();range.selectNodeContents(title);
+      const required=Math.max(range.getBoundingClientRect().width,title.scrollWidth);
+      const fits=room>=required+96 && title.scrollHeight<=48 && range.getClientRects().length<=1;
+      h.style.setProperty('--month-left',left+'px');
+      h.classList.toggle('inline-month',fits);
+    };
+    headerObserver=new ResizeObserver(update);
+    for(const el of [h,tools,title])headerObserver.observe(el);
+  }
   function header(days) {
     const h=node('header','shell-head'), calendar=node('div','calendar-head');
     const first=days[0].date,last=days.at(-1).date;
@@ -6120,7 +6217,7 @@ globalThis.Editor = (() => {
     const v=controlRole(button(target,'view'),'C04',null,'nav');v.title=Locale.t('app.switchView');v.append(icon(view()==='week'?'day':'week'),node('span','mode-label',target));
     if(view()==='week'){const b=controlRole(button(Locale.statsText('stats.open'),'statistics'),'C03');b.title=Locale.statsText('stats.open');b.append(icon('statistics'));tools.append(b);}
     tools.append(v);
-    const settings=window.RaspisonDelivery?.menuControl();if(settings)h.append(settings);h.append(calendar,tools);return h;
+    const settings=window.RaspisonDelivery?.menuControl();h.append(tools,calendar);if(settings)h.append(settings);arrangeMonth(h,tools,calendar,title,settings);return h;
   }
   function operational(day,info) {
     const out=node('div','operational');
