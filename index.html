@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-UI-05-R5.3">
+<meta name="schedule-release" content="SCHOOL-UI-05-R5.4">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1317,7 +1317,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-UI-05-R5.3"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-UI-05-R5.4"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -6210,8 +6210,8 @@ globalThis.Editor = (() => {
   }
   function upcomingSurface(info){
     if(!info.upcoming.length&&!info.insight)return null;
-    const zone=node('section','day-upcoming');zone.id='day-upcoming';zone.dataset.route='perspective';zone.dataset.signature=JSON.stringify([Locale.current,info.upcoming,info.insight]);zone.dataset.scope=JSON.stringify([info.adult]);zone.dataset.events=JSON.stringify([...info.upcoming.map(e=>e.id),...(info.insight?[info.insight.id]:[])]);
-    if(info.upcoming.length){const h=node('h2','',infoWords(info.upcoming.some(e=>e.date<=info.today&&info.today<=(e.end||e.date))?'events':'upcoming'));h.id='day-upcoming-heading';h.tabIndex=-1;zone.append(h);
+    const zone=node('section','day-upcoming');zone.id='day-upcoming';zone.tabIndex=-1;zone.setAttribute('aria-label',infoWords('events'));zone.dataset.route='perspective';zone.dataset.signature=JSON.stringify([Locale.current,info.upcoming,info.insight,info.today]);zone.dataset.scope=JSON.stringify([info.adult]);zone.dataset.events=JSON.stringify([...info.upcoming.map(e=>e.id),...(info.insight?[info.insight.id]:[])]);
+    if(info.upcoming.length){if(info.upcoming.some(e=>e.date<=info.today&&info.today<=(e.end||e.date))){const h=node('h2','',infoWords('events'));h.id='day-upcoming-heading';h.tabIndex=-1;zone.append(h);}
       const list=node('ul','day-upcoming-list');const append=(parent,e)=>{const item=node('li','day-upcoming-item'),t=node('time','upcoming-date');item.dataset.eventId=e.id;t.dateTime=e.date;t.setAttribute('aria-label',eventRange(e));const sameMonth=e.end&&e.end.slice(0,7)===e.date.slice(0,7);t.append(node('span','upcoming-day',sameMonth&&e.end!==e.date?Number(e.date.slice(8))+'–'+Number(e.end.slice(8)):String(+e.date.slice(8))),node('span','upcoming-month',formatted('month',e.date)));if(e.end&&e.end!==e.date&&!sameMonth)t.append(node('span','upcoming-month','– '+formatted('monthDay',e.end)));let label=e.kind==='requirement'?infoWords('uniform'):e.kind==='rest'?Locale.statsBreakLabel(e.labelKey):e.kind==='anniversary'?e.labels[Locale.current]:e.labelKey?Locale.display(e.labelKey):e.label||Locale.display('day.event');const detail=node('div','upcoming-detail');detail.append(node('span','upcoming-name',label));if(e.time)detail.append(node('span','upcoming-time',e.time));item.append(t,detail);parent.append(item);};
       info.upcoming.slice(0,3).forEach(e=>append(list,e));zone.append(list);
       if(info.upcoming.length>3){const d=node('details','');d.append(controlRole(node('summary','',infoWords('more')+' · '+(info.upcoming.length-3)),'C05'));const rest=node('ul','day-upcoming-list');info.upcoming.slice(3).forEach(e=>append(rest,e));d.append(rest);zone.append(d);}
@@ -6231,7 +6231,7 @@ globalThis.Editor = (() => {
     const compatible=zone&&zone.dataset.scope===context.scope&&JSON.parse(zone.dataset.events||'[]').some(id=>context.events.includes(id));
     if(!compatible){if(context.focused)restoreLogicalFocus(null);return;}
     if(context.open&&zone.querySelector('details'))zone.querySelector('details').open=true;
-    const target=context.focus&&zone.querySelector(context.focus)||zone.querySelector('h2');
+    const target=context.focus&&zone.querySelector(context.focus)||zone.querySelector('h2')||zone;
     if(context.focused&&target)target.focus({preventScroll:true});
     const anchor=context.anchor&&(root.querySelector(context.anchor)||(context.focused?target:null));
     if(anchor&&Number.isFinite(context.top))window.scrollBy(0,anchor.getBoundingClientRect().top-context.top);
@@ -6558,7 +6558,7 @@ globalThis.Editor = (() => {
   }
   function focusKey(el) {
     if(!root.contains(el))return null;
-    if(el.id==='day-upcoming-heading')return '#day-upcoming-heading';
+    if(el.id==='day-upcoming-heading'||el.id==='day-upcoming')return '#'+el.id;
     if(el.matches('.day-upcoming summary'))return '.day-upcoming summary';
     if(el.dataset.prepSubject)return '[data-prep-subject="'+el.dataset.prepSubject+'"][data-prep-field="'+el.dataset.prepField+'"]';
     if(el.dataset.day)return '[data-day="'+el.dataset.day+'"]';
@@ -6609,7 +6609,7 @@ globalThis.Editor = (() => {
   function restoreLogicalFocus(key) {
     const candidates=[key&&root.querySelector(key),key?.includes('probe')&&root.querySelector('[data-action=edit-schedule]'),preparing()&&root.querySelector('[data-action="preparation"]'),root.querySelector('[data-day][aria-pressed="true"]'),root.querySelector('[data-action="view"]')];
     for(const n of candidates){
-      if(n && (n.tabIndex>=0||n.id==='day-upcoming-heading') && !n.disabled && n.getAttribute('aria-disabled')!=='true' && n.getClientRects().length){n.focus({preventScroll:true});if(document.activeElement===n)return;}
+      if(n && (n.tabIndex>=0||n.id==='day-upcoming-heading'||n.id==='day-upcoming') && !n.disabled && n.getAttribute('aria-disabled')!=='true' && n.getClientRects().length){n.focus({preventScroll:true});if(document.activeElement===n)return;}
     }
   }
   function intrinsicWidth(el,word=false){
