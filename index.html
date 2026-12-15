@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-UI-05-R5.2">
+<meta name="schedule-release" content="SCHOOL-UI-05-R5.3">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1317,7 +1317,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-UI-05-R5.2"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-UI-05-R5.3"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -6137,10 +6137,10 @@ globalThis.Editor = (() => {
     };
   })();
   function informationRoutes(x){
-    const {adult,dayView,prep,day,ctx,trusted,events}=x;
+    const {dayView,prep,day,ctx,trusted,events}=x;
     const upcoming=[],urgent=[];let insight=null;
     if(!dayView)return {upcoming,urgent,insight,entry:0};
-    const profile=adult?{requirement:14,event:7,rest:14,anniversary:7}:{requirement:3,event:2,rest:3,anniversary:3};
+    const profile={requirement:14,event:7,rest:14,anniversary:7};
     const ids=new Set();
     for(const e of events){
       if(ids.has(e.id))continue;ids.add(e.id);
