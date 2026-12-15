@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-UI-05-R5.1">
+<meta name="schedule-release" content="SCHOOL-UI-05-R5.2">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1317,7 +1317,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-UI-05-R5.1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-UI-05-R5.2"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -6180,7 +6180,7 @@ globalThis.Editor = (() => {
     const eventUncertainty=dayView&&!prep&&!adult&&selection==='auto'&&day.date>ctx.today&&day.kind==='event'&&known&&facts.kind==='uncertain_calendar'&&!facts.today&&!!day.departurePlan.effectiveTime;
     if(eventUncertainty){message={kind:'departure_at',target:day.departurePlan.effectiveTime};reason='event-departure-with-uncertainty';}
     // Keep facts and operative countdown independent of calendar perspective.
-    if(dayView&&!prep&&adult&&day.date===ctx.today&&ctx.phase==='after'&&known){message={kind:'after'};reason='applicable';}
+    if(dayView&&!prep&&adult&&day.date===ctx.today&&ctx.phase==='after'&&known){message={kind:'none'};reason='routine-not-needed';}
     if(dayView&&!prep&&day.date===ctx.today&&message.kind==='departure'&&message.amount>60)message={kind:'departure_at',target:message.target};
     const jump=!prep&&!visible?{date:ctx.today,action:'jump'}:null,plan=day.departurePlan;
     const departureEdit=false;
@@ -6208,7 +6208,6 @@ globalThis.Editor = (() => {
     if(e.date.slice(0,7)===e.end.slice(0,7))return Number(e.date.slice(8))+'–'+formatted('monthDay',e.end);
     return formatted('monthDay',e.date)+' – '+formatted('monthDay',e.end);
   }
-  function upcomingEntry(info){if(!info.entry)return null;const n=info.entry,form=new Intl.PluralRules(Locale.current).select(n),units={ru:{one:'событие',few:'события',many:'событий',other:'события'},uk:{one:'подія',few:'події',many:'подій',other:'події'},ka:{one:'მოვლენა',other:'მოვლენა'}},u=units[Locale.current]||units.ru,label=infoWords(info.upcoming.some(e=>e.date<=info.today&&info.today<=(e.end||e.date))?'events':'upcoming')+' · '+n+' '+(u[form]||u.other);const b=controlRole(button(label,'upcoming'),'C04',null,'nav');b.className='day-info-entry';b.append(node('span','',label),node('span','','↓'));b.setAttribute('aria-controls','day-upcoming');return b;}
   function upcomingSurface(info){
     if(!info.upcoming.length&&!info.insight)return null;
     const zone=node('section','day-upcoming');zone.id='day-upcoming';zone.dataset.route='perspective';zone.dataset.signature=JSON.stringify([Locale.current,info.upcoming,info.insight]);zone.dataset.scope=JSON.stringify([info.adult]);zone.dataset.events=JSON.stringify([...info.upcoming.map(e=>e.id),...(info.insight?[info.insight.id]:[])]);
@@ -6218,7 +6217,6 @@ globalThis.Editor = (() => {
       if(info.upcoming.length>3){const d=node('details','');d.append(controlRole(node('summary','',infoWords('more')+' · '+(info.upcoming.length-3)),'C05'));const rest=node('ul','day-upcoming-list');info.upcoming.slice(3).forEach(e=>append(rest,e));d.append(rest);zone.append(d);}
     }
     if(info.insight)zone.append(node('div','day-insight',infoWords(info.insight.label==='half'?'half':'hundred')));
-    if(info.entry){const b=controlRole(button(infoWords('back'),'upcoming-back'),'C04',null,'nav');b.className='day-info-entry';b.append(node('span','',infoWords('back')),node('span','','↑'));zone.append(b);}
     return zone;
   }
   function perspectiveContext(){
@@ -6241,8 +6239,8 @@ globalThis.Editor = (() => {
   function syncPerspective(info){
     const body=root.querySelector('.schedule-content[data-view=day]');if(!body)return;
     const context=perspectiveContext();let changed=false;
-    const old=body.querySelector(':scope > .day-upcoming'),oldEntry=body.querySelector(':scope > .day-info-entry'),next=upcomingSurface(info),entry=upcomingEntry(info);
-    for(const [a,b,insert] of [[old,next,n=>body.append(n)],[oldEntry,entry,n=>{const core=body.querySelector('.day-core');if(core)core.after(n);else body.append(n)}]]){
+    const old=body.querySelector(':scope > .day-upcoming'),next=upcomingSurface(info);
+    for(const [a,b,insert] of [[old,next,n=>body.append(n)]]){
       if(a?.outerHTML===b?.outerHTML||a?.dataset.signature&&a.dataset.signature===b?.dataset.signature&&a.getAttribute('aria-hidden')!=='true')continue;
       if(info.protectedOwner){if(a)a.setAttribute('aria-hidden','true');pending=true;continue;}
       if(a&&b){const focused=a.matches('button')&&a===document.activeElement;a.replaceWith(b);if(focused)b.focus({preventScroll:true});}else if(a){const focused=a===document.activeElement;a.remove();if(focused)restoreLogicalFocus(null);}else if(b)insert(b);changed=true;
@@ -6335,7 +6333,7 @@ globalThis.Editor = (() => {
   function operational(day,info) {
     const out=node('div','operational');
     const message=info.message;
-    const parts=message.kind==='after'?{text:infoWords('after')}:message.kind==='none'?{text:''}:Model.messageParts(message);
+    const parts=message.kind==='none'?{text:''}:Model.messageParts(message);
     if(parts.value!=null){
       const line=node('span','operational-answer');
       const context=node('span','operational-context',parts.context);
@@ -6759,7 +6757,7 @@ globalThis.Editor = (() => {
     if(view()==='day'){
       const toolbar=dayToolbar(day,info),note=noteSurface(selected);body.append(navDays(days),renderJump(info.jump));
       if(info.preparing){body.append(toolbar,dayContent(day));}
-      else{const core=node('section','day-core');core.tabIndex=-1;core.append(toolbar,dayContent(day));body.append(core);const unresolved=unresolvedLessonNote(day);if(unresolved)body.append(unresolved);if(note)body.append(note);else if(!adultContext()){const memo=Memo.at(state,selected);if(memo){const line=node('div','student-day-note');line.append(icon('note'),node('span','',memo.text));body.append(line);}}if(adultContext()&&noteUndo.length)body.append(undoSurface());if(info.preparation)body.append(preparationEntry());const upcoming=upcomingSurface(info),entry=upcomingEntry(info);if(upcoming)body.append(upcoming);if(entry&&upcoming)core.after(entry);const zone=dayActionSurface(day);if(zone)body.append(zone);}
+      else{const core=node('section','day-core');core.tabIndex=-1;core.append(toolbar,dayContent(day));body.append(core);const unresolved=unresolvedLessonNote(day);if(unresolved)body.append(unresolved);if(note)body.append(note);else if(!adultContext()){const memo=Memo.at(state,selected);if(memo){const line=node('div','student-day-note');line.append(icon('note'),node('span','',memo.text));body.append(line);}}if(adultContext()&&noteUndo.length)body.append(undoSurface());if(info.preparation)body.append(preparationEntry());const upcoming=upcomingSurface(info);if(upcoming)body.append(upcoming);const zone=dayActionSurface(day);if(zone)body.append(zone);}
     }
     else {body.append(renderJump(info.jump),weekContent(days));}
     children.push(body);
@@ -7019,8 +7017,6 @@ globalThis.Editor = (() => {
       if(a==='probe-lesson'&&c)return openInline(c.dataset.date,+c.dataset.slot,id||Memo.at(state,c.dataset.date,+c.dataset.slot)?.id||null);
       if(a==='probe-day')return openInline(selected,null,id||null);
     }
-    if(target.dataset.action==='upcoming-back'){const core=root.querySelector('.day-core');if(core){core.focus({preventScroll:true});core.scrollIntoView({block:'start'});}return;}
-    if(target.dataset.action==='upcoming'){const h=root.querySelector('#day-upcoming-heading');if(h){h.focus({preventScroll:true});h.scrollIntoView({block:'start'});}return;}
     if(target.dataset.action==='statistics')return openStatistics();
     if(target.dataset.action==='view')return activateView();
     if(target.dataset.action==='preparation')return togglePreparation();
