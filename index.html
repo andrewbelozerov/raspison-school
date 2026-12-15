@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-MF05-P02-R1">
+<meta name="schedule-release" content="SCHOOL-UI-05-R5.1">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1317,7 +1317,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-MF05-P02-R1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-UI-05-R5.1"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -2818,12 +2818,13 @@ const t=k=>FTUE[lang()]?.[k]??STR[lang()]?.[k]??FTUE.ru[k]??STR.ru[k];
 const node=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
 function button(label,fn,cls){const b=node('button',label,cls);b.type='button';b.addEventListener('click',fn);return b}
 function data(){return {title:'Расписон',text:t('message'),url:address}}
+window.addEventListener('installpromptconsumed',()=>{deferred=null;update()});
 let deferred=null,modernFailed=false,busy=false,accepted=false,persistAttempt=false,shareBusy=false;
 function routeNow(){return standalone()||accepted?'standalone':secure&&typeof n.install==='function'&&!modernFailed?'modern':deferred?'prompt':'manual'}
 function installLabel(){return routeNow()==='manual'?t('howInstall'):t('install')}
-function update(){for(const b of document.querySelectorAll('[data-menu-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;b.querySelector('.m-link-text').textContent=t('howInstall');mlinkSignal(b,'child');}for(const b of document.querySelectorAll('[data-ds04-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;b.textContent=installLabel();}}
+function update(){for(const b of document.querySelectorAll('[data-menu-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;b.querySelector('.m-link-text').textContent=routeNow()==='manual'?t('howInstall'):mt(48);mlinkSignal(b,routeNow()==='manual'?'child':'command');}for(const b of document.querySelectorAll('[data-ds04-install]')){b.hidden=routeNow()==='standalone';b.disabled=busy;b.textContent=installLabel();}}
 window.addEventListener('beforeinstallprompt',e=>{if(!secure)return;e.preventDefault();deferred=e;update()});
-window.addEventListener('appinstalled',()=>{accepted=true;deferred=null;update();if(document.querySelector('dialog[open][data-menu04=install]'))showMenu(false)});
+window.addEventListener('appinstalled',()=>{accepted=true;deferred=null;update()});
 matchMedia('(display-mode: standalone)').addEventListener?.('change',()=>{update();if(standalone())persist()});
 const icons={calendar:'<rect x="4" y="7" width="24" height="21" rx="2"/><path d="M4 13h24M10 4v6M22 4v6"/>',clock:'<circle cx="16" cy="16" r="12"/><path d="M16 8v9l6 3"/>',note:'<path d="M7 3h14l5 5v21H7zM21 3v6h5M11 15h11M11 20h11"/>',chart:'<path d="M4 4v24h24M10 24v-8M17 24V9M24 24V5"/>',share:'<path d="M6 12H4v14h24V12h-2M16 19V2m-5 5 5-5 5 5"/>',plus:'<rect x="4" y="4" width="24" height="24" rx="4"/><path d="M16 9v14M9 16h14"/>',check:'<path d="m6 16 7 7L27 9"/>',toggle:'<rect x="3" y="9" width="26" height="14" rx="7"/><circle cx="22" cy="16" r="4"/>',menu:'<circle cx="16" cy="6" r="2"/><circle cx="16" cy="16" r="2"/><circle cx="16" cy="26" r="2"/>',browser:'<circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4q-12 12 0 24M16 4q12 12 0 24"/>',qr:'<path d="M3 3h10v10H3zM19 3h10v10H19zM3 19h10v10H3zM19 19h4v4h-4zM25 25h4v4h-4zM25 19h4M19 25v4"/>'};
 function glyph(k){const s=node('span',null,'ds04-glyph');s.innerHTML='<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>';return s}
@@ -2835,9 +2836,9 @@ function closeCurrent(){document.querySelector('.ds04-dialog[open]')?.close()}
 function row(k,text){const r=node('div',null,'ds04-step');r.append(glyph(k),node('span',text));return r}
 function hasChanges(){try{const s=window.App?.state;if(!s||document.querySelector('.storage-warning'))return true;Model.validate(s);const defaults=Model.defaults();return ['scheduleVersions','dateOverrides','readiness','preparationMarks','bells','personalNotes'].some(k=>Object.keys(s[k]||{}).length>0)||Object.entries(s.preferences||{}).some(([k,v])=>!({...defaults.preferences,locale:'system',theme:'system',numbering:'school',adultMode:false}[k]===v))}catch{return true}}
 function manualHelp(back=null){const p=node('div',null,'ds04-panel'),profile=browserProfile();p.dataset.browser=profile;
- const paths={iosChrome:[['share','chromeShare'],['plus','home'],['check','add']],iosFirefox:[['share','firefoxShare'],['plus','home'],['check','add']],iosSafari:[['share','safariShare'],['plus','home'],['toggle','safariWebApp'],['check','add']],iosOther:[['share','browserShare'],['plus','home'],['check','add']],androidChrome:[['menu','chromeMenu'],['plus','chromeInstall'],['check','install']],androidSamsung:[['menu','samsungMenu'],['plus','samsungAdd'],['check','home']],androidFirefox:[['menu','firefoxMenu'],['plus','androidInstall'],['check','confirm']],androidOther:[['menu','browserMenu'],['plus','androidInstall'],['check','confirm']],desktopEdge:[['menu','edgeMenu'],['plus','edgeApps'],['check','install']],desktopChrome:[['menu','chromeMenu'],['plus','chromeDesktop'],['check','install']],desktopSafari:[['menu','safariDesktop'],['plus','dock'],['check','add']],desktopOther:[['browser','useBrowser']],embedded:[['menu','externalBrowser']],iosUnknown:[['menu','externalBrowser']]};
+ const paths={iosChrome:[['share','chromeShare'],['plus','home'],['check','add']],iosFirefox:[['share','firefoxShare'],['plus','home'],['check','add']],iosSafari:[['share','safariShare'],['plus','home'],['check','add']],iosOther:[['share','browserShare'],['plus','home'],['check','add']],androidChrome:[['menu','chromeMenu'],['plus','chromeInstall'],['check','install']],androidSamsung:[['menu','samsungMenu'],['plus','samsungAdd'],['check','home']],androidFirefox:[['menu','firefoxMenu'],['plus','androidInstall'],['check','confirm']],androidOther:[['menu','browserMenu'],['plus','androidInstall'],['check','confirm']],desktopEdge:[['menu','edgeMenu'],['plus','edgeApps'],['check','install']],desktopChrome:[['menu','chromeMenu'],['plus','chromeDesktop'],['check','install']],desktopSafari:[['menu','safariDesktop'],['plus','dock'],['check','add']],desktopOther:[['browser','useBrowser']],embedded:[['menu','externalBrowser']],iosUnknown:[['menu','externalBrowser']]};
  if(routeNow()==='prompt') {const retry=controlRole(button(t('retryInstall'),()=>install(false,back),'control-primary'),'C01');retry.dataset.ds04Install='';p.append(retry);}for(const [k,v] of paths[profile])p.append(row(k,v==='safariWebApp'?t(v)+({ru:' (если есть)',uk:' (якщо є)',ka:' (თუ არის)'})[lang()]:t(v)));if(paths[profile].length>1&&(profile.startsWith('ios')||profile.startsWith('android')))p.append(node('p',t('firstOpen')));if((ios||profile==='embedded'||profile==='iosUnknown')&&hasChanges())p.prepend(node('p',t('warningFull'),'ds04-warning'));
- const details=node('details'),summary=controlRole(node('summary',t('trouble')),'C05');details.append(summary);if(ios){details.append(node('p',t(profile==='iosSafari'?'safariExtra':profile==='iosChrome'?'chromeExtra':'iosExtra')));if(profile!=='iosSafari')details.append(node('p',t('openWebApp')));}if(profile==='androidChrome')details.append(node('p',t('androidInstall')));details.append(node('p',t('browser')));const status=node('p',null,'ds04-status');status.setAttribute('role','status');const field=controlRole(node('input',null,'ds04-url'),'C09');field.readOnly=true;field.value=address;field.hidden=true;field.setAttribute('aria-label',t('manual'));details.append(controlRole(button(t('copy'),()=>copy(field,status)),'C04'),field,status);p.append(details);return menuDialog(({ru:'Установка',uk:'Як встановити',ka:'დაყენება'})[lang()],p,'install',back)}
+ const details=node('details'),summary=controlRole(node('summary',t('trouble')),'C05');details.append(summary);if(ios){details.append(node('p',t(profile==='iosSafari'?'safariExtra':profile==='iosChrome'?'chromeExtra':'iosExtra')));details.append(node('p',t('openWebApp')));}if(profile==='androidChrome')details.append(node('p',t('androidInstall')));details.append(node('p',t('browser')));const status=node('p',null,'ds04-status');status.setAttribute('role','status');const field=controlRole(node('input',null,'ds04-url'),'C09');field.readOnly=true;field.value=address;field.hidden=true;field.setAttribute('aria-label',t('manual'));details.append(controlRole(button(t('copy'),()=>copy(field,status)),'C04'),field,status);p.append(details);return menuDialog(({ru:'Установка',uk:'Як встановити',ka:'დაყენება'})[lang()],p,'install',back)}
 async function copy(field,status){try{await n.clipboard.writeText(address);status.textContent=t('copiedShort')}catch{field.hidden=false;field.focus();field.select();status.textContent=t('copyFailShort')}}
 async function install(confirmed=false,back=null){
  if(busy||!secure||routeNow()==='standalone')return;const mode=routeNow();if(mode==='manual'){manualHelp(back);return}
@@ -2872,17 +2873,7 @@ function mOwner(d){const signal=d?._menuAbort?.signal,head=d?.firstElementChild;
 function mLocked(c){return c&&['writing','reconciling','unknown','failed'].includes(c.phase);}
 function mPhase(c,phase){c.phase=phase;}
 function section(p,label){const g=node('section',null,'m-section');if(label)g.append(node('div',label,'m-label'));p.append(g);return g;}
-function menuDialog(title,p,kind,back=null){const d=dialog(title,p,back);if(!d)return null;d.classList.add('menu04-surface');d.dataset.menu04=kind;d.oncancel=back?e=>{e.preventDefault();if(!mActive?.dirty&&!mLocked(mActive))back();else d.querySelector(".ds04-close")?.click()}:null;if(kind==='intro'){d.querySelector('h2').append(node('span',mt(37),'m-subtitle'));d.querySelector('.ds04-close').remove();d.querySelector('h2').tabIndex=-1;d.querySelector('h2').focus({preventScroll:true});}watchMChoices(d);
- if(kind!=='intro'){
-   d.querySelector('.ds04-back')?.focus({preventScroll:true});
-   d.addEventListener('keydown',e=>{
-     if(e.key!=='Tab'||e.altKey||e.ctrlKey||e.metaKey)return;
-     const items=[...d.querySelectorAll('button,select,input,textarea,a[href],[tabindex]')].filter(x=>x.tabIndex>=0&&!x.disabled&&x.getClientRects().length);
-     const first=items[0],last=items.at(-1);
-     if(first&&document.activeElement===(e.shiftKey?first:last)){e.preventDefault();(e.shiftKey?last:first).focus()}
-   },{signal:d._menuAbort.signal});
- }
- return d;}
+function menuDialog(title,p,kind,back=null){const d=dialog(title,p,back);if(!d)return null;d.classList.add('menu04-surface');d.dataset.menu04=kind;if(kind==='intro'){d.querySelector('h2').append(node('span',mt(37),'m-subtitle'));d.querySelector('.ds04-close').remove();d.querySelector('h2').tabIndex=-1;d.querySelector('h2').focus({preventScroll:true});}watchMChoices(d);return d;}
 function durationInfo(state){const r=Model.referenceDeparture(state,CALENDAR);return {value:r.status==='valid'?String(r.bufferMinutes):'',max:r.referenceStart?Number(r.referenceStart.slice(0,2))*60+Number(r.referenceStart.slice(3)):0};}
 function timeFor(state,minutes){const {max}=durationInfo(state),v=Number(minutes);if(!/^\d+$/.test(String(minutes))||!Number.isInteger(v)||v<1||v>max)throw Error('invalid duration');const m=max-v;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
 function dOptions(info,value,initial=false){const v=[...new Set([...Array.from({length:12},(_,i)=>(i+1)*5),Number(info.value),Number(value)])].filter(x=>x>0&&x<=info.max).sort((a,b)=>a-b).map(x=>[String(x),x+' '+mt(25)]);return [...((initial||!value)?[['',mt(24)]]:[]),...v,['other',mt(23)]];}
@@ -2959,12 +2950,9 @@ function showMenu(forceFallback=false,focusKey=null,feedback=''){
  field(b,mt(6),'numbers','num',[['school','0, 1, 2…'],['student','1, 2, 3…']],pref.numbering||'school',v=>mSave(c,'num',v));
  function go(target){if(!mIsOwner(c)||mLocked(c)||c.dirty)return;c.d.close();app.menuRoute(target);}
  if(pref.adultMode){r.append(mlink(mt(14),'calendar',()=>go('calendar'),'calendar'),mlink(mt(15),'chart',()=>go('year'),'year'));}else{r.append(mlink(mt(12),'calendar',()=>go('year'),'year'));if(app.hasSubjects())r.append(mlink(mt(13),'chart',()=>go('subjects'),'subjects'));}
- const lang=document.documentElement.lang.slice(0,2),settingsName=({uk:'Параметри',ka:'პარამეტრები'})[lang]||'Параметры';
- if(secure){z.append(mlink(lang==='ru'?'Поделиться приложением':mt(16),'share',()=>showShare(false,()=>showMenu(false,'share')),'share','child'));if(routeNow()!=='standalone'){const i=mlink(t('howInstall'),'download',()=>{const guide=document.createElement('m-install');guide.setAttribute('manual','');guide.setAttribute('locale',document.documentElement.lang);const panel=node('div',null,'ds04-panel');panel.append(guide);menuDialog(t('howInstall'),panel,'install',()=>showMenu(false,'install'))},'install','child');i.dataset.menuInstall='';z.append(i);}}
- if(!z.children.length)z.remove();const foot=node('footer',null,'m-footer');foot.append(signature(),node('span',document.querySelector('meta[name="ds04-release"]').content));p.append(status,foot);
- const prefs=['prefs','lang','theme','role','duration','num'].includes(focusKey);
- if(prefs){r.remove();z.remove()}else{a.remove();b.remove();p.prepend(mlink(settingsName,'lang',()=>showMenu(false,'prefs'),'prefs-back','child'))}
- const d=menuDialog(prefs?settingsName:'Расписон',p,prefs?'prefs':'root',prefs?()=>showMenu(false,'prefs-back'):null);if(!d)return;c=mContext(d,p,status);language.bindRegister();(d.querySelector('.ds04-back')||p.querySelector('.m-link'))?.focus({preventScroll:true});if(focusKey)d.querySelector('[data-field="'+focusKey+'"],[data-menu-key="'+focusKey+'"]')?.focus({preventScroll:true});return d;
+ if(secure){z.append(mlink(mt(16)==='Поделиться'?'Поделиться приложением':mt(16),'share',()=>showShare(false,()=>showMenu(false,'share')),'share','child'));if(routeNow()!=='standalone'){const i=mlink(routeNow()==='manual'?t('howInstall'):mt(48),'download',()=>install(false,()=>showMenu(false,'install')),'install',routeNow()==='manual'?'child':'command');i.dataset.menuInstall='';z.append(i);}}
+ if(!z.children.length)z.remove();const foot=node('footer',null,'m-footer');foot.className='family-sign';foot.innerHTML='<span>UI-05</span><span>Matthew <b>EDU</b></span>';p.append(status,foot);
+ const d=menuDialog('Расписон',p,'root');if(!d)return;c=mContext(d,p,status);language.bindRegister();if(focusKey)d.querySelector('[data-field="'+focusKey+'"],[data-menu-key="'+focusKey+'"]')?.focus({preventScroll:true});return d;
 }
 function lockDraft(c,panel,cancel){c.dirty=true;for(const e of c.d.querySelectorAll('button,select,input'))if(!panel.contains(e)&&!e.classList.contains('ds04-close'))e.disabled=true;const close=c.d.querySelector('.ds04-close');const ask=()=>{if(mLocked(c))return;let confirm=panel.querySelector('.m-discard');if(confirm)return;confirm=node('div',null,'m-discard m-editor');confirm.append(node('p',mt(44),'m-note'));const a=node('div',null,'m-actions');a.append(mbutton(mt(45),()=>confirm.remove()),mbutton(mt(46),()=>{c.dirty=false;c.d.close()},true));confirm.append(a);panel.append(confirm);};c.discard=ask;close.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();ask();},true);}
 function showShare(force=false,back=null){const p=node('div',null,'ds04-panel'),status=node('p',null,'m-status');status.setAttribute('role','status');if(!address){p.append(node('p',mt(22),'m-note'));return menuDialog(mt(16),p,'share',back)}
@@ -2976,11 +2964,11 @@ function showSetup(feedback=''){const app=window.App,s=app.state,info=durationIn
 function firstContact(pending){
   if(!pending||introPresented)return;
   let seen=false;const key='raspison.school.install.seen.v1';try{seen=localStorage.getItem(key)==='1'}catch{}
-  if(seen||standalone()||accepted||!secure||!window.P02?.first())return beginSetup(pending);
+  if(seen||standalone()||accepted||!secure||!window.P02.first())return beginSetup(pending);
   const box=document.createElement('dialog'),w=document.createElement('m-install');
   w.tabIndex=-1;w.autofocus=true;w.style.outline='none';box.setAttribute('aria-label','Расписон');box.style.cssText='position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-height:none;max-width:none;border:0;padding:0;overflow:auto';
   w.setAttribute('locale',lang());box.append(w);document.body.append(box);
-  function next(){if(!box.isConnected)return;P02.mark();window.removeEventListener('appinstalled',next);try{localStorage.setItem(key,'1')}catch{}box.close();box.remove();beginSetup(true)}
+  function next(){if(!box.isConnected)return;window.removeEventListener('appinstalled',next);try{localStorage.setItem(key,'1')}catch{}box.close();box.remove();beginSetup(true)}
   w.proceed=next;box.oncancel=e=>{e.preventDefault();next()};window.addEventListener('appinstalled',next);box.showModal()
 }
 function beginSetup(pending){if(!pending||introPresented)return;const active=document.querySelector('dialog[open]');if(active){active.addEventListener('close',()=>firstContact(true),{once:true});return;}if(showSetup())introPresented=true;}
@@ -3061,7 +3049,7 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({menuControl,firstCont
 .ys-asof,.ys-subject-head>*:where(:not([data-control-part="radio"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C08"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){min-inline-size:0;}.ys-asof,.ys-subject-head>*:where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"] .ui-icon,[data-control="C03"] svg,[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){max-inline-size:100%;}.ys-asof,.ys-subject-head>*:where(:not([data-control="C01"],[data-control="C02"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){overflow-wrap:anywhere;}
 /* Measure actual unbreakable text using existing intrinsicWidth helper. */
 .ys-intrinsic .intrinsic-measure{overflow-wrap:normal!important;}.ys-intrinsic .intrinsic-measure{word-break:normal!important;hyphens:none!important;}
-</style><style id="ux03">:where(:root[data-ux-context=C]) .day-toolbar>.operational{display:flex;}:where(:root[data-ux-context=C]) .day-toolbar>.operational{flex-direction:column;}:where(:root[data-ux-context=C]) .day-toolbar>.operational{align-items:stretch;}:where(:root[data-ux-context=C]) .day-toolbar>.operational{gap:.25rem;}:where(:root[data-ux-context=C]) .ux-plan{display:grid;}:where(:root[data-ux-context=C]) .ux-plan{gap:.125rem;}:where(:root[data-ux-context=C]) .ux-plan{min-inline-size:0;}:where(:root[data-ux-context=C]) .ux-plan{overflow-wrap:anywhere;}:where(:root[data-ux-context=C]) .ux-date,:where(:root[data-ux-context=C]) .ux-source,:where(:root[data-ux-context=C]) .ux-flags,:where(:root[data-ux-context=C]) .ux-start,:where(:root[data-ux-context=C]) .ux-today-end{font-size:var(--type-label);line-height:1.285714;}:where(:root[data-ux-context=C]) .ux-date,:where(:root[data-ux-context=C]) .ux-source,:where(:root[data-ux-context=C]) .ux-flags,:where(:root[data-ux-context=C]) .ux-start,:where(:root[data-ux-context=C]) .ux-today-end{color:var(--dg-color-muted);}:where(:root[data-ux-context=C]) .ux-range{font-size:var(--type-body);line-height:1.375;font-weight:600;font-variant-numeric:tabular-nums;}:where(:root[data-ux-context=C]) .ux-range{color:var(--dg-color-text);}[data-ux-context=C] .ux-range{font-size:var(--ux-primary-size,1.25rem);line-height:1.333333;}[data-ux-context=C] .operational-value{font-size:var(--type-body);line-height:1.375;}[data-ux-context=C] .operational-answer{font-size:var(--type-label);line-height:1.285714;}:where(:root[data-ux-context=C]) .ux-week-source{margin:.25rem 0;}:where(:root[data-ux-context=C]) .ux-week-source{font-size:var(--type-label);line-height:1.285714;}:where(:root[data-ux-context=C]) .ux-week-source{color:var(--dg-color-muted);}:where(:root[data-ux-context=C]) .ux-week-source{overflow-wrap:anywhere;}:where(:root[data-ux-context=C]) .week-heading-button .week-range{white-space:normal;}:where(:root[data-ux-context=C]) .week-heading-button .week-range{overflow-wrap:anywhere;}
+</style><style id="ux03">:where(:root[data-ux-context=C]) .day-toolbar>.operational{display:flex;}:where(:root[data-ux-context=C]) .day-toolbar>.operational{flex-direction:column;}:where(:root[data-ux-context=C]) .day-toolbar>.operational{align-items:stretch;}:where(:root[data-ux-context=C]) .day-toolbar>.operational{gap:.25rem;}:where(:root[data-ux-context=C]) .ux-plan{display:grid;}:where(:root[data-ux-context=C]) .ux-plan{gap:.125rem;}:where(:root[data-ux-context=C]) .ux-plan{min-inline-size:0;}:where(:root[data-ux-context=C]) .ux-plan{overflow-wrap:anywhere;}:where(:root[data-ux-context=C]) .ux-date,:where(:root[data-ux-context=C]) .ux-source,:where(:root[data-ux-context=C]) .ux-flags,:where(:root[data-ux-context=C]) .ux-start,:where(:root[data-ux-context=C]) .ux-today-end{font-size:var(--type-label);line-height:1.285714;}:where(:root[data-ux-context=C]) .ux-date,:where(:root[data-ux-context=C]) .ux-source,:where(:root[data-ux-context=C]) .ux-flags,:where(:root[data-ux-context=C]) .ux-start,:where(:root[data-ux-context=C]) .ux-today-end{color:var(--dg-color-muted);}:where(:root[data-ux-context=C]) .ux-range{font-size:var(--type-body);line-height:1.375;font-weight:600;font-variant-numeric:tabular-nums;}:where(:root[data-ux-context=C]) .ux-range{color:var(--dg-color-text);}[data-ux-context=C] .ux-range{font-size:var(--ux-primary-size,1.25rem);line-height:1.333333;}:where(:root[data-ux-context=C]) .ux-week-source{margin:.25rem 0;}:where(:root[data-ux-context=C]) .ux-week-source{font-size:var(--type-label);line-height:1.285714;}:where(:root[data-ux-context=C]) .ux-week-source{color:var(--dg-color-muted);}:where(:root[data-ux-context=C]) .ux-week-source{overflow-wrap:anywhere;}:where(:root[data-ux-context=C]) .week-heading-button .week-range{white-space:normal;}:where(:root[data-ux-context=C]) .week-heading-button .week-range{overflow-wrap:anywhere;}
 </style><style id="typo05-common">.operational-context,.operational-answer,.period-nav button:where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C11"],[data-control="C12"])),.day-actions button:where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C11"],[data-control="C12"])),.uniform-notice,.free-position,.uncertain,.gesture-hint,.feedback,.storage-warning,.non-school small,.ds04-footer button:where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C11"],[data-control="C12"])),.ds04-panel p,.ds04-panel summary:where(:not([data-control="C05"])){font-size:var(--dg-type-label-size);line-height:var(--dg-type-label-leading);}.operational-value{font-size:var(--dg-type-title-size);line-height:var(--dg-type-title-leading);}.schedule-dialog,.schedule-dialog input:not([type=radio]):not([type=checkbox]):where(:not([data-control-part="radio"],[data-control="C09"])),.schedule-dialog select:where(:not([data-control="C09"])),.schedule-dialog button:not(.ed-icon):where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C11"],[data-control="C12"])),.schedule-dialog p:not(.st-note),.ds04-step{font-size:var(--dg-type-body-size);line-height:var(--dg-type-body-leading);}.schedule-dialog .ed-field,.schedule-dialog .ed-scope legend,.schedule-dialog[data-st="settings"] .ed-actions button:where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C11"],[data-control="C12"])){font-size:var(--dg-type-label-size);line-height:var(--dg-type-label-leading);}.schedule-dialog h2,.schedule-dialog[data-st="settings"] h2,.schedule-dialog.ds04-dialog .ed-head h2,.ys-head h1{font-size:var(--dg-type-title-size);line-height:var(--dg-type-title-leading);}.non-school,.week-grid .non-school,.preparation-heading{font-size:var(--dg-type-body-size);line-height:var(--dg-type-body-leading);}#egg-snake-header,#egg-snake-footer,#egg-snake-header strong{font-size:var(--dg-type-label-size);line-height:var(--dg-type-label-leading);}
 /* Dense analytic projection and compact orientation surface. No profile-based type overrides. */
 #year-statistics:has(.ys-subjects){--type-caption:var(--dg-type-dense-caption-size);--type-label:var(--dg-type-dense-label-size);--type-body:var(--dg-type-dense-body-size)}
@@ -3071,7 +3059,7 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({menuControl,firstCont
 .schedule-dialog.ds04-features-display .ds04-panel p{font-size:var(--type-label);line-height:1.4;}
 .schedule-dialog.ds04-features-display .ds04-panel .ftue-profile-hint{font-size:var(--type-caption);line-height:1.4;}
 /* The two functional projections share text roles, but preserve their content-dependent layout. */
-</style><style id="adult-contrast">:where(:root[data-ux-context=C]) .slot:not([data-temporal-surface=lesson]):not(.is-current) :is(.bell,.slot-number):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){color:var(--dg-color-text);}</style><style id="ux04">[data-ux-context=C] .ux-plan{gap:0;}[data-ux-context=C] .ux-plan{inline-size:100%;}[data-ux-context=C] .ux-plan{min-width:0;}[data-ux-context=C] .day-toolbar>.operational{gap:.125rem;}[data-ux-context=C] .day-toolbar>.operational{align-items:stretch;}[data-ux-context=C] .ux-date{font-size:var(--type-label);line-height:1.333333;}[data-ux-context=C] .ux-date{color:var(--dg-color-text);}[data-ux-context=C] .ux-range{font-size:1.5rem;line-height:1.333333;font-weight:600;}[data-ux-context=C] .ux-range{overflow-wrap:anywhere;}[data-ux-context=C] :is(.ux-start,.ux-flags):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control-part="radio"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){font-size:var(--type-label);line-height:1.333333;}[data-ux-context=C] :is(.ux-start,.ux-flags):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){color:var(--dg-color-secondary);}[data-ux-context=C] :is(.ux-source,.ux-week-source):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control-part="radio"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){font-size:var(--type-caption);line-height:1.333333;}[data-ux-context=C] :is(.ux-source,.ux-week-source):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){color:var(--dg-color-muted);}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control-part="radio"],[data-control="C03"],[data-control="C03"] svg,[data-control="C05"],[data-control="C07"],[data-control="C11"])){display:flex;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control="C05"],[data-control="C07"])){align-items:baseline;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control="C01"],[data-control="C03"],[data-control="C05"])){justify-content:space-between;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control-part="segment-track"])){flex-wrap:wrap;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control-part="segment-track"],[data-control="C04"],[data-control="C05"],[data-control="C07"],[data-control="C10"])){gap:0 .5rem;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control-part="radio"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C08"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){min-inline-size:0;}[data-ux-context=C] :is(.ux-start,.ux-range):where(:not([data-control-part="radio"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C08"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){min-inline-size:0;}[data-ux-context=C] :is(.ux-start,.ux-range):where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"] .ui-icon,[data-control="C03"] svg,[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){max-inline-size:100%;}[data-ux-context=C] :is(.ux-start,.ux-range):where(:not([data-control="C01"],[data-control="C02"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){overflow-wrap:anywhere;}[data-ux-context=C] .operational-value{font-size:var(--type-label);line-height:1.333333;font-weight:500;}[data-ux-context=C] .operational-value{color:var(--dg-color-secondary);}[data-ux-context=C] .operational-answer{font-size:var(--type-label);line-height:1.333333;}[data-ux-context=C] .day-toolbar{align-items:center;}
+</style><style id="adult-contrast">:where(:root[data-ux-context=C]) .slot:not([data-temporal-surface=lesson]):not(.is-current) :is(.bell,.slot-number):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){color:var(--dg-color-text);}</style><style id="ux04">[data-ux-context=C] .ux-plan{gap:0;}[data-ux-context=C] .ux-plan{inline-size:100%;}[data-ux-context=C] .ux-plan{min-width:0;}[data-ux-context=C] .day-toolbar>.operational{gap:.125rem;}[data-ux-context=C] .day-toolbar>.operational{align-items:stretch;}[data-ux-context=C] .ux-date{font-size:var(--type-label);line-height:1.333333;}[data-ux-context=C] .ux-date{color:var(--dg-color-text);}[data-ux-context=C] .ux-range{font-size:1.5rem;line-height:1.333333;font-weight:600;}[data-ux-context=C] .ux-range{overflow-wrap:anywhere;}[data-ux-context=C] :is(.ux-start,.ux-flags):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control-part="radio"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){font-size:var(--type-label);line-height:1.333333;}[data-ux-context=C] :is(.ux-start,.ux-flags):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){color:var(--dg-color-secondary);}[data-ux-context=C] :is(.ux-source,.ux-week-source):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control-part="radio"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){font-size:var(--type-caption);line-height:1.333333;}[data-ux-context=C] :is(.ux-source,.ux-week-source):where(:not([data-control-part="chevron"],[data-control-part="composer-field"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){color:var(--dg-color-muted);}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control-part="radio"],[data-control="C03"],[data-control="C03"] svg,[data-control="C05"],[data-control="C07"],[data-control="C11"])){display:flex;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control="C05"],[data-control="C07"])){align-items:baseline;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control="C01"],[data-control="C03"],[data-control="C05"])){justify-content:space-between;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control-part="segment-track"])){flex-wrap:wrap;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control-part="segment-track"],[data-control="C04"],[data-control="C05"],[data-control="C07"],[data-control="C10"])){gap:0 .5rem;}[data-ux-context=C] :is(.ux-end-line,.ux-start-line):where(:not([data-control-part="radio"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C08"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){min-inline-size:0;}[data-ux-context=C] :is(.ux-start,.ux-range):where(:not([data-control-part="radio"],[data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C08"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){min-inline-size:0;}[data-ux-context=C] :is(.ux-start,.ux-range):where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"] .ui-icon,[data-control="C03"] svg,[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){max-inline-size:100%;}[data-ux-context=C] :is(.ux-start,.ux-range):where(:not([data-control="C01"],[data-control="C02"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C07"],[data-control="C09"],[data-control="C11"],[data-control="C12"])){overflow-wrap:anywhere;}[data-ux-context=C] .day-toolbar{align-items:center;}
 </style><style id="calendar-common">/* CAL01: common calendar controls; independent of presentation context. */
 .calendar-head .context-date{font-size:1rem;line-height:1.375;}
 @media (max-width:400px){.calendar-head .context-date{font-size:.875rem;line-height:1.285714;}}
@@ -3414,11 +3402,11 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({menuControl,firstCont
 #app .week-grid .non-school:is([data-school-kind=rest],[data-school-kind=extra]){padding-inline:.25rem;}
 /* Calendar: a single semantics adapter uses the same date surface in all scales. */
 [data-r2-kind]{--r2-date-ink:var(--r2-fg);--r2-date-bg:transparent;}
-[data-r2-kind=rest],[data-r2-kind=extra]{--r2-date-ink:#142219;--r2-date-bg:var(--r2-rest);}
+[data-r2-kind=rest],[data-r2-kind=extra]{--r2-date-ink:var(--calendar-rest-ink,#142219);--r2-date-bg:var(--r2-rest);}
 [data-r2-kind=weekend],[data-r2-kind=unknown]{--r2-date-ink:var(--r2-muted);}
 [data-r2-kind=event]{--r2-date-bg:var(--r2-event);}
-:root[data-ux-context=C] [data-r2-holiday]{--r2-date-ink:var(--r2-holidayPlain);}
-:root[data-ux-context=C] [data-r2-holiday]:is([data-r2-kind=rest],[data-r2-kind=extra]){--r2-date-ink:var(--r2-holiday);}
+[data-r2-holiday]{--r2-date-ink:var(--r2-holidayPlain);}
+[data-r2-holiday]:is([data-r2-kind=rest],[data-r2-kind=extra]){--r2-date-ink:var(--calendar-rest-ink,#142219);}
 /* Increase specificity once for shared adapters, not per-screen palette. */
 #app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .day-num{display:grid;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .day-num{place-items:center;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .day-num{inline-size:100%;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .day-num{min-block-size:1.875rem;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .day-num{color:var(--r2-date-ink);}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .day-num{background:transparent;}
 #app :is(.day-nav,.week-grid) [data-day][data-r2-kind=rest] .day-num{background:var(--r2-rest);}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind=rest] .day-num{border-radius:0;}
@@ -3427,7 +3415,7 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({menuControl,firstCont
 #app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .date-number{display:grid;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .date-number{place-items:center;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .date-number{min-inline-size:1.875rem;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .date-number{min-block-size:1.875rem;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .date-number{padding:0 .125rem;background:transparent;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .date-number{border-radius:var(--r2-pill);}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .date-number{color:var(--r2-date-ink);}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .date-number{outline:none;}#app :is(.day-nav,.week-grid) [data-day][data-r2-kind] .date-number{font-weight:400;}
 #app :is(.day-nav,.week-grid) [data-day][data-r2-kind]:is([data-r2-kind=extra],[data-r2-kind=event]) .date-number{background:var(--r2-date-bg);}
 #app :is(.day-nav,.week-grid) [data-day][aria-pressed=true] .date-number{outline:1px solid var(--r2-date-ink);outline-offset:-1px;}
-#app :is(.day-nav,.week-grid) [data-day][aria-current=date] .date-number,:root[data-ux-context=C] #app :is(.day-nav,.week-grid) [data-day][data-r2-holiday] .date-number{font-weight:600;}
+#app :is(.day-nav,.week-grid) [data-day][aria-current=date] .date-number,#app :is(.day-nav,.week-grid) [data-day][data-r2-holiday] .date-number{font-weight:600;}
 #app :is(.day-nav,.week-grid) [data-day] .abbr{color:var(--r2-muted);}
 #app .day-nav:not([data-calendar-layout=list]) button:where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C11"],[data-control="C12"])){padding-inline:0;}#app .day-nav:not([data-calendar-layout=list]) button:where(:not([data-control="C01"],[data-control="C02"],[data-control="C03"],[data-control="C04"],[data-control="C05"],[data-control="C06"],[data-control="C11"],[data-control="C12"])){border-inline:0;}
 /* Preserve week-column topology, allow date band above range. */
@@ -3822,7 +3810,7 @@ details[open]>[data-control="C05"]:where(summary)::after,[aria-expanded=true] [d
 
 <style id="prep07-native">
 :root{--p07-surface:#f3f3f3;--p07-muted:#646464;--p07-dot:#858585}
-:root[data-theme=dark]{--p07-surface:#292929;--p07-muted:#b9b9b9;--p07-dot:#808080}
+:root[data-theme=dark]{--p07-surface:#303030;--p07-muted:#bcbcbc;--p07-dot:#808080}
 #app .schedule-content[data-view=day]>.day-core:not([hidden]){margin-block:4px 10px}
 #app .day-upcoming .day-upcoming-item{grid-template-columns:minmax(2.25rem,auto) minmax(0,1fr);align-items:start;gap:10px}
 #app .day-upcoming .upcoming-date{display:flex;flex-direction:column;align-items:center;min-width:2.25rem;max-width:4rem;line-height:1.25;color:var(--p07-muted)}
@@ -3853,10 +3841,15 @@ details[open]>[data-control="C05"]:where(summary)::after,[aria-expanded=true] [d
 #app .day-core .operational-value{font-size:1.5rem;font-weight:600}
 #app .day-core .operational-context{font-size:.875rem;color:var(--p07-muted)}
 #app .day-core .day-lesson:not([data-temporal-surface=lesson]):not(.is-cancelled){background:transparent}
-#app .day-core .day-lesson .slot-number{border-radius:7px;width:28px;min-width:28px;min-height:28px;height:28px;align-self:start}
+#app .day-core .day-lesson .slot-number{border-radius:7px;width:max(28px,1.75rem);min-width:max(28px,1.75rem);min-height:max(28px,1.75rem);height:max(28px,1.75rem);align-self:start}
 #app .day-core .lesson-list{--dg-lesson-day-gap:8px;gap:var(--dg-lesson-day-gap)}
 #app .day-core .day-lesson:not(.ux02-annotated){min-height:36px}
-#app .day-core .day-lesson.ux02-annotated{flex-wrap:wrap}
+#app .day-core .day-lesson.ux02-annotated{flex-wrap:wrap;align-items:flex-start}
+#app .day-core .day-lesson.ux02-annotated>.subject{min-height:36px;align-self:stretch}
+#app .day-core .day-lesson.ux02-annotated>.lesson-side{align-self:stretch}
+#app .day-core .lesson-list[data-layout=stacked] .day-lesson.ux02-annotated>.subject{flex:0 0 100%;width:100%}
+#app .day-core .lesson-list[data-title-layout=full] .day-lesson .slot-number{min-width:max(28px,1.75rem);width:max(28px,1.75rem);height:max(28px,1.75rem);min-height:max(28px,1.75rem)}
+#app .day-core .lesson-list:not([data-title-layout=full]) .day-lesson .slot-number{align-self:center}
 #app .day-core .prep07-student-note{flex:0 0 100%;padding-inline-start:36px;color:var(--p07-muted);margin:0;font-size:.875rem;line-height:1.4;overflow-wrap:anywhere}
 #app .student-day-note{display:flex;align-items:flex-start;gap:8px;color:var(--r2-fg);font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
 #app .student-day-note>.ui-icon{color:var(--p07-muted);flex:none}
@@ -3864,16 +3857,16 @@ details[open]>[data-control="C05"]:where(summary)::after,[aria-expanded=true] [d
 #app .prep-entry>span:not(.ui-icon){flex:1;min-width:0;font-weight:500}
 #app .prep-entry>.ui-icon:last-child{color:var(--p07-muted)}
 #app .preparation-heading{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-#app .preparation-heading h2{color:var(--r2-fg);font-size:1.5rem;font-weight:600;line-height:1.25;margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
+#app .preparation-heading h2{color:var(--r2-fg);font-size:1.25rem;font-weight:600;line-height:1.25;margin:0;flex:1;min-width:0;overflow-wrap:anywhere}
 #app .preparation-heading .prep-exit{margin:0;background:none;border:0;min-width:48px;min-height:48px;padding:0;flex:none}
 #app .preparation-heading .uniform-notice,#app .preparation-heading .preparation-closed{flex:0 0 100%}
-#app .prep-content{display:grid;gap:16px;min-width:0}
+#app .prep-content{display:grid;gap:16px;min-width:0;--prep-mark-track:max(48px,3rem);--prep-ready-track:max(56px,3.5rem)}
 #app .prep-work,#app .prep-done{min-width:0;display:grid;gap:0}
 #app .prep-done{background:var(--p07-surface);border-radius:16px;padding:12px 0 8px}
 #app .prep-done-title{font-size:1rem;font-weight:600;color:var(--p07-muted);margin:0 12px 4px;line-height:1.4}
-#app .prep-labels,#app .prep-row{display:grid;grid-template-columns:48px minmax(0,1fr) 56px;align-items:center;gap:0;min-width:0}
-#app .prep-labels{font-size:.75rem;color:var(--p07-muted);text-align:center;overflow-wrap:normal;grid-template-columns:minmax(48px,max-content) minmax(0,1fr) minmax(56px,max-content)}
-#app .prep-labels>span{white-space:nowrap}
+#app .prep-labels,#app .prep-row{display:grid;grid-template-columns:var(--prep-mark-track) minmax(0,1fr) var(--prep-ready-track);align-items:center;gap:0;min-width:0}
+#app .prep-labels{font-size:.875rem;font-weight:500;color:var(--p07-muted);text-align:center;overflow-wrap:normal;}
+#app .prep-labels>span{white-space:normal;overflow-wrap:anywhere}
 #app .day-nav[data-calendar-layout=wrapped] button .abbr,#app .day-nav[data-calendar-layout=list] button .abbr{white-space:nowrap;overflow-wrap:normal;flex:none;inline-size:auto;max-inline-size:100%}
 #app .day-nav[data-calendar-layout=list] button .day-num{flex:1 1 auto;min-inline-size:0;inline-size:auto}
 #app .preparation-heading h2{flex:1 1 auto}
@@ -3891,12 +3884,17 @@ details[open]>[data-control="C05"]:where(summary)::after,[aria-expanded=true] [d
 #app .prep-row .prep-control{display:grid;place-items:center;width:100%;min-width:0;min-height:48px;padding:0;margin:0;border:0;border-radius:8px;background:none;cursor:pointer;color:var(--p07-muted);box-shadow:none;position:static}
 #app .prep-control:disabled{opacity:.55;cursor:default}
 #app .prep-control:focus-visible,#app .prep-entry:focus-visible,#app .prep-exit:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-#app .prep-dot{width:8px;height:8px;border-radius:50%;background:var(--p07-dot)}
-#app .prep-control[aria-pressed=true] .prep-dot{width:10px;height:10px;background:var(--prep-ink)}
-#app .prep-check{width:28px;height:28px;border-radius:7px;background:var(--prep-fill);color:var(--prep-ink);border:1px solid currentColor;box-sizing:border-box;display:grid;place-items:center}
-#app .prep-check .ui-icon,#app .prep-return .ui-icon{width:20px;height:20px;display:block}
-#app .prep-check svg,#app .prep-return svg{width:20px;height:20px}
-#app .prep-return{color:var(--p07-muted)}
+/* Preparation: stable empty/selected circle and empty readiness square.
+   Shape encodes state; subject tint is supplementary. */
+#app .prep-dot{width:1.25rem;height:1.25rem;border-radius:50%;background:transparent;border:1.5px solid var(--p07-muted);box-sizing:border-box;display:grid;place-items:center}
+#app .prep-control[aria-pressed=true] .prep-dot{border-color:var(--prep-ink)}
+#app .prep-control[aria-pressed=true] .prep-dot::after{content:"";width:.625rem;height:.625rem;border-radius:50%;background:var(--prep-ink)}
+#app .prep-check{width:1.5rem;height:1.5rem;border-radius:.375rem;background:transparent;color:var(--prep-ink);border:1.5px solid currentColor;box-sizing:border-box;display:grid;place-items:center}
+:root[data-theme=dark] #app .prep-row .prep-control[aria-pressed=true] .prep-dot{border-color:var(--prep-fill)}
+:root[data-theme=dark] #app .prep-row .prep-check{color:var(--prep-fill)}
+#app .prep-check .ui-icon,#app .prep-return .ui-icon{width:1.25rem;height:1.25rem;display:block}
+#app .prep-check svg,#app .prep-return svg{width:1.25rem;height:1.25rem}
+#app .prep-return{color:var(--p07-muted);width:1.5rem;height:1.5rem;display:grid;place-items:center;}
 @media(max-width:350px){#app .day-core{padding:10px}#app .day-core:not(:has(>.uxr1-weather)){grid-template-columns:minmax(0,1fr)}}
 /* Reflow based on the effective text scale, not device model. */
 #app .day-core:has(>.uxr1-weather){container-type:inline-size}
@@ -3904,37 +3902,37 @@ details[open]>[data-control="C05"]:where(summary)::after,[aria-expanded=true] [d
 
 @media(max-width:23em){#app .day-core>.day-toolbar:has(+.prep07-weather-head):not(:has(+.prep07-weather-head .day-weather-caption)),#app .day-core>.prep07-weather-head:not(:has(.day-weather-caption)){grid-column:1/-1}}
 
-@media(forced-colors:active){#app .prep-dot{background:Canvas;border:1px solid CanvasText}#app .prep-control[aria-pressed=true] .prep-dot{background:Highlight;forced-color-adjust:none;border:2px solid CanvasText}#app .prep-check{border:1px solid ButtonText;color:ButtonText}#app .prep-done{outline:1px solid CanvasText}}
+@media(forced-colors:active){#app .prep-dot{background:Canvas;border:1px solid CanvasText}#app .prep-control[aria-pressed=true] .prep-dot{border:2px solid CanvasText}#app .prep-control[aria-pressed=true] .prep-dot::after{background:Highlight!important;forced-color-adjust:none}#app .prep-check{border:1px solid ButtonText;color:ButtonText}#app .prep-done{outline:1px solid CanvasText}}
 #app .prep-row[data-subject=en]{--prep-fill:#DCE8F7;--prep-ink:#35485E}
 :root[data-theme=dark] #app .prep-row[data-subject=en]{--prep-fill:#B4BFCE}
-:root[data-theme=dark] #app .prep-row[data-subject=en] .prep-control[aria-pressed=true] .prep-dot{background:#B4BFCE}
+:root[data-theme=dark] #app .prep-row[data-subject=en] .prep-control[aria-pressed=true] .prep-dot::after{background:#B4BFCE}
 #app .prep-row[data-subject=ru]{--prep-fill:#E9E1F4;--prep-ink:#4E425C}
 :root[data-theme=dark] #app .prep-row[data-subject=ru]{--prep-fill:#C0B9CB}
-:root[data-theme=dark] #app .prep-row[data-subject=ru] .prep-control[aria-pressed=true] .prep-dot{background:#C0B9CB}
+:root[data-theme=dark] #app .prep-row[data-subject=ru] .prep-control[aria-pressed=true] .prep-dot::after{background:#C0B9CB}
 #app .prep-row[data-subject=math]{--prep-fill:#D9E6F9;--prep-ink:#344C69}
 :root[data-theme=dark] #app .prep-row[data-subject=math]{--prep-fill:#B1BDD0}
-:root[data-theme=dark] #app .prep-row[data-subject=math] .prep-control[aria-pressed=true] .prep-dot{background:#B1BDD0}
+:root[data-theme=dark] #app .prep-row[data-subject=math] .prep-control[aria-pressed=true] .prep-dot::after{background:#B1BDD0}
 #app .prep-row[data-subject=it]{--prep-fill:#D9EEEC;--prep-ink:#345254}
 :root[data-theme=dark] #app .prep-row[data-subject=it]{--prep-fill:#B0C5C3}
-:root[data-theme=dark] #app .prep-row[data-subject=it] .prep-control[aria-pressed=true] .prep-dot{background:#B0C5C3}
+:root[data-theme=dark] #app .prep-row[data-subject=it] .prep-control[aria-pressed=true] .prep-dot::after{background:#B0C5C3}
 #app .prep-row[data-subject=ka]{--prep-fill:#EDE8DA;--prep-ink:#514A37}
 :root[data-theme=dark] #app .prep-row[data-subject=ka]{--prep-fill:#C4BFB1}
-:root[data-theme=dark] #app .prep-row[data-subject=ka] .prep-control[aria-pressed=true] .prep-dot{background:#C4BFB1}
+:root[data-theme=dark] #app .prep-row[data-subject=ka] .prep-control[aria-pressed=true] .prep-dot::after{background:#C4BFB1}
 #app .prep-row[data-subject=history]{--prep-fill:#F3DFE3;--prep-ink:#59434A}
 :root[data-theme=dark] #app .prep-row[data-subject=history]{--prep-fill:#CAB7BA}
-:root[data-theme=dark] #app .prep-row[data-subject=history] .prep-control[aria-pressed=true] .prep-dot{background:#CAB7BA}
+:root[data-theme=dark] #app .prep-row[data-subject=history] .prep-control[aria-pressed=true] .prep-dot::after{background:#CAB7BA}
 #app .prep-row[data-subject=lit]{--prep-fill:#E3ECD6;--prep-ink:#48563C}
 :root[data-theme=dark] #app .prep-row[data-subject=lit]{--prep-fill:#BAC3AD}
-:root[data-theme=dark] #app .prep-row[data-subject=lit] .prep-control[aria-pressed=true] .prep-dot{background:#BAC3AD}
+:root[data-theme=dark] #app .prep-row[data-subject=lit] .prep-control[aria-pressed=true] .prep-dot::after{background:#BAC3AD}
 #app .prep-row[data-subject=nature]{--prep-fill:#DBECE1;--prep-ink:#345440}
 :root[data-theme=dark] #app .prep-row[data-subject=nature]{--prep-fill:#B2C3B8}
-:root[data-theme=dark] #app .prep-row[data-subject=nature] .prep-control[aria-pressed=true] .prep-dot{background:#B2C3B8}
+:root[data-theme=dark] #app .prep-row[data-subject=nature] .prep-control[aria-pressed=true] .prep-dot::after{background:#B2C3B8}
 #app .prep-row[data-subject=art]{--prep-fill:#F5E5D8;--prep-ink:#5B493D}
 :root[data-theme=dark] #app .prep-row[data-subject=art]{--prep-fill:#CCBCB0}
-:root[data-theme=dark] #app .prep-row[data-subject=art] .prep-control[aria-pressed=true] .prep-dot{background:#CCBCB0}
+:root[data-theme=dark] #app .prep-row[data-subject=art] .prep-control[aria-pressed=true] .prep-dot::after{background:#CCBCB0}
 #app .prep-row[data-subject=music]{--prep-fill:#F4EBCC;--prep-ink:#5C533D}
 :root[data-theme=dark] #app .prep-row[data-subject=music]{--prep-fill:#CAC2A3}
-:root[data-theme=dark] #app .prep-row[data-subject=music] .prep-control[aria-pressed=true] .prep-dot{background:#CAC2A3}
+:root[data-theme=dark] #app .prep-row[data-subject=music] .prep-control[aria-pressed=true] .prep-dot::after{background:#CAC2A3}
 </style>
 <style id="menu04-design">
 /* MENU04. Scoped consumer surface, not global design-system override. */
@@ -4098,17 +4096,17 @@ body:has(.menu04-surface[data-menu04=intro][open]) #app{visibility:hidden;}
 @container(max-width:12rem){.menu04-surface[data-menu04=intro] .ed-head h2{grid-row:1}}</style><script>(()=>{
 const [title,sub,icon,key]=["Расписон", "Расписание и подготовка к урокам", "./icons/apple-touch-icon-db3c7a6275e9.png", "raspison.school.install.seen.v1"];
 const ua=navigator.userAgent,ipad=/iPad/.test(ua)||(/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1),ios=ipad||/iPhone|iPod/.test(ua),android=/Android/i.test(ua);
-const embedded=/FBAN|FBAV|Instagram|Telegram|; wv\)|MicroMessenger/i.test(ua);
+const embedded=/FBAN|FBAV|Instagram|Telegram|WhatsApp|Line\/|; wv\)|MicroMessenger/i.test(ua);
 let seen=false,installed=navigator.standalone||matchMedia('(display-mode: standalone)').matches,request=null,busy=false;
 function read(){for(const name of ['localStorage','sessionStorage'])try{if(window[name].getItem(key)==='1')return true}catch{}return seen}
 function mark(){seen=true;for(const name of ['localStorage','sessionStorage'])try{window[name].setItem(key,'1');break}catch{}}
-window.P02={first:()=>!installed&&!read()&&!embedded&&(ios||android),mark,installed:()=>installed};
+window.P02={first:()=>!installed&&!read()&&(ios||android),mark,installed:()=>installed};
 const sync=()=>document.querySelectorAll('m-install').forEach(x=>x.sync?.());
 addEventListener('beforeinstallprompt',e=>{if(!embedded&&!installed){e.preventDefault();request=e;sync()}});
 addEventListener('appinstalled',()=>{installed=true;mark();request=null;sync();document.querySelector('m-install:not([manual])')?.proceed?.()});
 addEventListener('storage',e=>{if(e.key===key&&e.newValue==='1'){request=null;sync();document.querySelector('m-install:not([manual])')?.proceed?.()}});
 const t={
- ru:['Установка на телефон','Продолжить в браузере','Установить','В Safari нажмите «Поделиться». Если кнопки нет, откройте меню страницы.','Выберите «На экран Домой».','Если есть переключатель «Открывать как веб-приложение», включите его. Нажмите «Добавить».','В Chrome откройте меню ⋮.','Выберите «Добавить на главный экран», затем «Установить», если доступно.','Подтвердите установку.'],
+ ru:['Установка на телефон','Начать','Установить','В Safari нажми «Поделиться»','Выбери «На экран „Домой“»','Включи «Открывать как веб-приложение», если есть, и нажми «Добавить»','Открой меню Chrome','Выбери «Добавить на главный экран» или «Установить приложение»','Нажми «Установить» и подтверди'],
  uk:['Встановлення на телефон','Продовжити в браузері','Встановити','У Safari натисніть «Поділитися».','Виберіть «На початковий екран».','Увімкніть «Відкривати як вебзастосунок», якщо доступно. Натисніть «Додати».','У Chrome відкрийте меню ⋮.','Виберіть «Додати на головний екран» або «Встановити застосунок».','Підтвердьте встановлення.'],
  ka:['ტელეფონზე დაყენება','ბრაუზერში გაგრძელება','დაყენება','Safari-ში დააჭირეთ „გაზიარებას“.','აირჩიეთ „მთავარ ეკრანზე დამატება“.','თუ შესაძლებელია, ჩართეთ ვებაპად გახსნა და დააჭირეთ „დამატებას“.','Chrome-ში გახსენით მენიუ ⋮.','აირჩიეთ მთავარ ეკრანზე დამატება ან აპის დაყენება.','დაადასტურეთ დაყენება.']
 };
@@ -4119,78 +4117,134 @@ class Install extends HTMLElement{
  const manual=this.hasAttribute('manual'),other=embedded||(!ios&&!android);
  let apple=ios;
  const root=this.attachShadow({mode:'open'});
+ const paths={"share": "<path d=\"M6 12H4v14h24V12h-2M16 19V2m-5 5 5-5 5 5\"/>", "plus": "<rect x=\"4\" y=\"4\" width=\"24\" height=\"24\" rx=\"4\"/><path d=\"M16 9v14M9 16h14\"/>", "check": "<path d=\"m6 16 7 7L27 9\"/>", "menu": "<circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"16\" cy=\"16\" r=\"2\"/><circle cx=\"16\" cy=\"26\" r=\"2\"/>"};
+ const short=ios?['Поделиться','На экран «Домой»','Добавить']:['Меню Chrome','Добавить на главный экран','Установить'];
+ const help=ios?'Если кнопки «Поделиться» нет, открой меню страницы. Прокрути список действий. Если есть переключатель «Открывать как веб-приложение», включи его.':'В меню браузера может быть пункт «Установить приложение». Если он недоступен, открой ссылку в Chrome.';
+ const warning="";
  root.innerHTML=`<style>
- :host{display:block;width:100%;color:var(--ink);--ink:#141414;--paper:white;--mut:#606060;--soft:#f2f2f2;background:var(--paper);font:400 1rem/1.42 system-ui,sans-serif;text-align:left;overflow-wrap:anywhere}
- :host([manual]){--paper:transparent;--ink:inherit;color:inherit;padding:4px}
- @media(prefers-color-scheme:dark){:host{--ink:white;--paper:#212121;--mut:#bbb;--soft:#393939}}
- *{box-sizing:border-box;min-width:0}main{margin:auto;max-width:440px;min-height:100dvh;display:flex;flex-direction:column;justify-content:safe center;padding:max(20px,env(safe-area-inset-top)) 22px max(20px,env(safe-area-inset-bottom))}
- header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:26px}header div{flex:1 1 12rem}img{width:56px;border-radius:22%;flex:none}h1,h2,p{margin:0}h1{font-size:1.375rem;line-height:1.25;letter-spacing:-.03em;font-weight:600}p{font-size:.9375rem;margin-top:6px}header p{color:var(--mut)}h2{font-size:1.0625rem;margin-bottom:12px;font-weight:600}
- .tabs{display:flex;background:color-mix(in srgb,currentColor 7%,transparent);border-radius:24px;padding:4px;flex-wrap:wrap;gap:2px}
- ol{margin:12px 0 8px;padding:0;list-style:none;counter-reset:n}li{display:flex;gap:12px;margin:12px 0;font-size:.9375rem}li:before{counter-increment:n;content:counter(n);background:color-mix(in srgb,currentColor 8%,transparent);flex:none;width:1.5rem;height:1.5rem;text-align:center;font-size:.8125rem;line-height:1.5rem;border-radius:50%}
- :host(:not([manual])) .actions{position:sticky;bottom:0;padding-block:8px;background:var(--paper);margin-top:4px}
- code{display:block;font:inherit;user-select:all;margin:14px 0;overflow-wrap:anywhere}
- </style>`+(manual?'':'<main><header><img alt="" src="'+icon+'"><div><h1>'+title+'</h1><p>'+sub+'</p></div></header><h2>'+(ipad&&l==='ru'?'Установка на iPad':a[0])+'</h2>')+
- (other?'<p></p><code></code><slot name="copy"></slot>':'<div class="tabs"><slot name="tabs"></slot></div><ol aria-live="polite"></ol>')+
- '<div class="actions"><slot name="go"></slot><slot name="native"></slot></div><p role="status"></p>'+(manual?'':'</main>');
+ :host{display:block;width:100%;--ink:#202123;--paper:white;--mut:#5a5a5a;--soft:#f5f5f5;--line:#dadada;background:var(--paper);color:var(--ink);font:400 1rem/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
+ @media(prefers-color-scheme:dark){:host{--ink:#f5f5f5;--paper:#212121;--mut:#bcbcbc;--soft:#303030;--line:#999;}}
+ :host([manual]){background:transparent;color:inherit}
+ *{box-sizing:border-box;min-width:0}main{margin:auto;max-width:432px;min-height:100dvh;padding:calc(20px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+ header{text-align:center;display:grid;justify-items:center;gap:4px;margin-bottom:24px}img{width:64px;height:64px;border-radius:22%;margin-bottom:10px}h1,h2,p{margin:0}h1{font-size:1.5rem;line-height:1.25;font-weight:500;letter-spacing:-.025em}header p,p.note{font-size:.9375rem;color:var(--mut)}h2{font-size:1.0625rem;line-height:1.35;font-weight:500;margin-bottom:12px}
+ .tabs{display:flex;border-radius:30px;padding:2px;background:var(--soft)}
+ ol{padding:0;margin:14px 0 20px;list-style:none;display:grid;gap:14px}li{display:flex;align-items:center;min-height:32px;gap:12px}svg{flex:none;width:24px;height:24px;color:var(--mut)}code{display:block;user-select:all;margin:14px 0;font:inherit}
+ :host([manual]) ol{margin:20px 0;gap:16px}:host([manual]) li{min-height:48px;font-size:1.125rem;line-height:1.35}:host([manual]) svg{width:32px;height:32px;color:inherit}
+ details{margin-top:24px}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary:after{content:'';width:10px;height:10px;margin-right:7px;border:solid var(--mut);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}details[open] summary:after{transform:rotate(225deg)}
+ </style>`+(manual?(ios&&warning?'<p class="note">'+warning+'</p>':''):'<main><header><img alt="" src="'+icon+'"><h1>'+title+'</h1><p>'+sub+'</p></header><h2>'+a[0]+'</h2>')+
+ (other?'<p class="external"></p><code></code><slot name="copy"></slot>':(manual?'':'<div class="tabs" role="group" aria-label="Устройство"><slot name="tabs"></slot></div>')+'<ol aria-live="polite"></ol>')+
+ '<slot name="go"></slot><slot name="native"></slot><p role="status"></p>'+(manual&&!other?'<p class="note">Открой с новой иконки при включённом интернете.</p><details><summary>Не получается?</summary><p class="note">'+help+'</p></details>':manual?'':'</main>');
  const btn=(slot,text,fn)=>{
  const b=document.createElement('button');b.type='button';b.slot=slot;b.textContent=text;b.onclick=fn;
- b.style.cssText='display:block;cursor:pointer;min-height:44px;color:inherit;font:500 .9375rem/1.35 system-ui;width:100%;min-width:0;border:0;background:transparent;border-radius:24px;padding:9px 12px;white-space:normal;overflow-wrap:anywhere;'+(slot==='tabs'?'flex:1 1 max-content;width:auto;':'margin:5px 0;min-height:48px;');
+ b.style.cssText='display:block;cursor:pointer;min-height:44px;color:inherit;font:400 .875rem/1.35 -apple-system,BlinkMacSystemFont,Arial,sans-serif;width:100%;min-width:0;border:0;background:transparent;border-radius:24px;padding:9px 12px;white-space:normal;overflow-wrap:anywhere;'+(slot==='tabs'?'flex:1 1 max-content;width:auto;':'margin:5px 0;min-height:48px;');
  this.append(b);return b};
  const status=root.querySelector('[role=status]');
- const tabs=other?[]:['iPhone / iPad','Android'].map((label,i)=>btn('tabs',label,()=>{apple=i===0;this.sync()}));
+ const tabs=other||manual?[]:['Android',ipad?'iPad':'iPhone'].map((label,i)=>btn('tabs',label,()=>{apple=i===1;this.sync()}));
  if(other){
  const link='https://andrewbelozerov.github.io/'+'raspison-school'+'/';
- root.querySelector('p').textContent=embedded?'Откройте ссылку в '+(ios?'Safari':'Chrome')+'.':'Чтобы установить приложение на телефон, откройте на нём эту ссылку.';
+ root.querySelector('.external').textContent=embedded?'Для установки открой меню чата и выбери «Открыть в браузере». Если такого пункта нет, скопируй ссылку и открой её в '+(ios?'Safari':'Chrome')+'.':'Чтобы установить приложение на телефон, откройте на нём эту ссылку.';
  root.querySelector('code').textContent=link;
- btn('copy','Скопировать ссылку',async()=>{try{await navigator.clipboard.writeText(link);status.textContent='Ссылка скопирована'}catch{status.textContent='Выделите адрес и скопируйте его вручную.'}});
+ const copy=btn('copy','Скопировать ссылку',async()=>{try{await navigator.clipboard.writeText(link);status.textContent='Ссылка скопирована'}catch{status.textContent='Выделите адрес и скопируйте его вручную.'}});
  }
- if(!manual){const go=btn('go',a[1],()=>{mark();this.proceed?.()});go.style.background='var(--ink)';go.style.color='var(--paper)'}
+ if(other){const c=this.querySelector('[slot=copy]');c.style.border='1px solid var(--line)';c.style.marginBottom='16px'}
+ if(!manual){const go=btn('go',a[1],()=>{mark();this.proceed?.()});go.style.background='var(--ink)';go.style.color='var(--paper)';go.style.fontSize='1rem';go.style.minHeight='48px';go.style.fontWeight='600'}
  const native=btn('native',a[2],async()=>{
  if(!request||busy||installed||embedded||ios||apple)return;
- const e=request;request=null;busy=true;native.disabled=true;
+ const e=request;request=null;window.dispatchEvent(new Event('installpromptconsumed'));busy=true;native.disabled=true;
  try{const res=await e.prompt(),choice=await(e.userChoice||res);
  if(choice?.outcome==='accepted'||choice?.outcome==='dismissed'){mark();if(choice.outcome==='accepted'&&!manual)this.proceed?.()}
  }catch{status.textContent='Используйте инструкцию выше.'}finally{busy=false;native.disabled=false;this.sync()}
  });
  this.sync=()=>{
- tabs.forEach((b,i)=>{const on=apple===(i===0);b.setAttribute('aria-pressed',String(on));b.style.background=on?'color-mix(in srgb, currentColor 13%, transparent)':'transparent';b.style.fontWeight=on?'600':'400'});
- if(!other){const start=apple?3:6;root.querySelector('ol').innerHTML=a.slice(start,start+3).map(x=>'<li>'+x+'</li>').join('')}
+ tabs.forEach((b,i)=>{const on=apple===(i===1);b.setAttribute('aria-pressed',String(on));b.style.background=on?'var(--paper)':'transparent';b.style.color=on?'var(--ink)':'var(--mut)';b.style.boxShadow=on?'inset 0 0 0 1px var(--line)':'none';b.style.fontWeight=on?'600':'400';b.style.flex='1 1 0'});
+ if(!other){
+ const start=apple?3:6, labels=manual?short:a.slice(start,start+3),keys=apple?['share','plus','check']:['menu','plus','check'];
+ root.querySelector('ol').innerHTML=labels.map((x,i)=>'<li><svg aria-hidden="true" viewBox="0 0 32 32" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none">'+paths[keys[i]]+'</svg><span>'+x+'</span></li>').join('')}
  const visible=request&&!busy&&!installed&&!embedded&&!ios&&!apple;
  native.style.display=visible||(!manual&&android)?'block':'none';native.style.visibility=visible?'visible':'hidden';native.disabled=!visible;
  };
  this.sync()
  }}
 customElements.define('m-install',Install)
-})();
-</script><style>
-:root{--mf-top:env(safe-area-inset-top,0px);--mf-x:max(calc(50% - 464px),calc(16px + max(env(safe-area-inset-right,0px),env(safe-area-inset-left,0px))));--mf-h:calc(52px + var(--mf-top));scroll-padding-top:var(--mf-h)}
-body dialog[data-menu04=root]{border-radius:20px!important;overscroll-behavior:contain;container-type:inline-size}
-body dialog[data-menu04=root] .m-link{height:auto!important;min-height:48px!important;padding:10px 8px!important;gap:12px!important;font:400 1rem/1.375 system-ui!important;white-space:normal!important;text-align:left}
-body dialog[data-menu04=root] .m-link svg{width:22px;height:22px;stroke-width:1.75}
-@container (max-width:19rem){body dialog[data-menu04=root] .m-link{display:flex!important;padding-inline:2px!important;justify-content:flex-start!important}body dialog[data-menu04=root] .m-link svg{display:none!important}}
-body dialog[data-menu04=root] footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.75rem;overflow-wrap:anywhere}
+})();</script><style>
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root]{position:fixed!important;inset:calc(12px + env(safe-area-inset-top,0px)) 0 auto!important;margin:0 auto!important;width:min(350px,100vw - 24px)!important;max-width:none!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important;padding:10px 16px 12px!important;overflow:auto!important;overscroll-behavior:contain;border:1px solid #8884!important;border-radius:18px!important;z-index:1005!important;box-shadow:0 12px 36px #0002!important;transform:none!important;display:block!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root], body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(button,select,h2,span,div){font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.main-title,.ed-head){display:flex!important;align-items:center!important;min-height:48px!important;margin:0 0 4px!important;padding:0!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.main-title,.ed-head) h2{flex:1;font-weight:600!important;font-size:1.375rem!important;line-height:1.25!important;letter-spacing:-.02em!important;margin:0!important;text-align:left!important;color:inherit!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.main-title,.ed-head) button{display:grid!important;place-items:center!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;margin:0 -8px 0 0!important;padding:0!important;border:0!important;background:transparent!important;color:inherit!important;opacity:.7}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.main-title,.ed-head) button svg{width:22px!important;height:22px!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .family-sign{position:static!important;display:flex!important;justify-content:space-between!important;align-items:center!important;margin:8px 0 0!important;padding:12px 0 2px!important;border-top:1px solid #8884!important;font-size:.8125rem!important;line-height:1.4!important;color:inherit!important;opacity:.76}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .family-sign span{font-size:inherit!important;color:inherit!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .family-sign b{border-left:1px solid #8889;padding-left:7px;margin-left:4px}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] button:not(.ed-icon){font-size:1rem!important}
 
-body #app .shell-head{position:relative!important;display:block!important;height:auto!important;padding:var(--mf-h) 0 0!important;transform:none!important;z-index:40}
-.shell-head:before{content:"";position:fixed;inset:0 0 auto;height:var(--mf-h);background:var(--bg,Canvas);z-index:1}
-body #app .shell-head .ds04-menu-control,body #app .shell-head .head-tools{position:fixed!important;top:calc(4px + var(--mf-top))!important;right:var(--mf-x)!important;left:auto!important;width:44px!important;height:44px!important;margin:0!important;z-index:3}
-body #app .shell-head .head-tools{left:var(--mf-x)!important;right:auto!important;width:auto!important;display:flex!important}
-body #app .calendar-head{margin:auto}
-body #app .shell-head.inline-month .calendar-head{position:fixed;top:var(--mf-top);height:52px;left:var(--month-left);right:calc(var(--mf-x) + 52px);z-index:2}
-body #app .shell-head.inline-month{padding-bottom:0!important;min-height:var(--mf-h)!important}
-body #app .shell-head .context-date{width:max-content;flex:none;max-width:calc(100% - 88px);margin-inline:auto}
-
-body dialog.menu04-surface[open]:not([data-menu04="intro"]){position:fixed!important;inset:calc(var(--mf-h) + 2px) var(--mf-x) auto auto!important;transform:none!important;margin:0!important;width:min(22rem,100% - 2 * var(--mf-x))!important;max-height:calc(100dvh - var(--mf-h) - 12px)!important;height:auto!important;border-radius:20px!important;overflow:auto!important}
-body dialog.menu04-surface[open]:not([data-menu04="intro"]) .ds04-close{position:fixed!important;inset:calc(var(--mf-top) + 4px) var(--mf-x) auto auto!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;background:var(--m-bg)!important;margin:0!important;z-index:10}
-body dialog.menu04-surface[open]:not([data-menu04="intro"])::backdrop{background:rgba(0,0,0,.13)}
-body dialog[data-menu04=root] .ed-head h2{display:none}
-body dialog[data-menu04=root] .ed-head{height:0!important;min-height:0!important;padding:0!important;border:0}
-body dialog[data-menu04=root] .m-footer{display:flex!important;flex-direction:row-reverse}
-body dialog[data-menu04=root] .ed-head{margin:0!important}
-body dialog[data-menu04=root] .ed-body{gap:4px!important}
-body dialog[data-menu04=root] .m-link-text{overflow-wrap:anywhere!important}
-body dialog[data-menu04=root]{padding:8px!important}
-@container(max-width:19rem){body dialog[data-menu04=root] .m-icon{display:none!important}}
-</style><style>main.setup:has(m-install){display:block;padding:0;margin:0;width:100%;max-width:none}m-install[manual]{display:block}</style></head>
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root]::backdrop{background:rgb(0 0 0 / 46%)!important}
+body:has(dialog[open][data-menu04=root]) .shell-head{visibility:hidden}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root]{--m-target:44px}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.ed-body,.ds04-panel){gap:8px!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .m-section{gap:0!important;padding-top:4px!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .m-row-label{font-size:1rem!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.m-row,.m-link){min-height:44px!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .m-label{margin:0!important}
+body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .m-status:empty{display:none}
+.shell-head .head-tools{margin-inline-start:auto}
+</style><style>@media(max-width:600px){body .shell-head:has(.ds04-menu-control){min-height:calc(52px + var(--safe-top))!important;padding-right:max(16px,var(--safe-right))!important}}</style><style>@media(max-width:960px){body .shell-head:has(.ds04-menu-control){min-height:calc(52px + var(--safe-top))!important;padding-right:max(16px,var(--safe-right),50vw - 264px)!important}}</style><style>body dialog.menu04-surface:is([data-menu04=share],[data-menu04=install]){width:min(350px,100vw - 24px)!important;min-width:0!important;max-width:calc(100vw - 24px)!important}</style><style>family-link{display:grid;gap:16px;min-width:0;color:inherit;font:16px/1.4 Arial,sans-serif}
+family-link>div{display:flex;gap:8px}
+body family-link :is(button,a){display:flex;align-items:center;justify-content:center;flex:1;min-width:0;padding:6px 2px;border-radius:24px;border:1px solid var(--edge-link,#aaa);color:inherit;background:transparent;font:16px/1.3 Arial,sans-serif;text-decoration:none;min-height:48px;cursor:pointer;box-sizing:border-box}
+body family-link>button{border:0;color:var(--muted,#626262)}
+family-link p{overflow-wrap:anywhere;user-select:all}
+family-link canvas{max-width:100%;height:auto;margin:auto}
+family-link small{font-size:14px;color:var(--muted,#626262)}
+family-link small:empty{display:none}
+@media(prefers-color-scheme:dark){
+:root:not([data-theme=light]),body [data-theme=dark]{
+--canvas-mf:#212121;--surface-mf:#303030;--raised-mf:#414141;--ink-mf:#f5f5f5;--secondary-mf:#bcbcbc;--divider-mf:#505050;--control-mf:#999;--edge-link:#999;
+--bg:var(--canvas-mf)!important;--fg:var(--ink-mf)!important;--muted:var(--secondary-mf)!important;--mut:var(--secondary-mf)!important;--sub:#303030!important;--panel:#303030!important;--soft:#303030!important;--line:#505050!important;--border:#999!important;--control-line:#999!important;--hover:#414141!important;--primary:#f5f5f5!important;--primary-text:#212121!important;--focus:#fff!important;
+--color-surface:#212121!important;--color-surface-secondary:#303030!important;--color-surface-tertiary:#414141!important;--color-text:#f5f5f5!important;--color-text-secondary:#bcbcbc!important;--color-border:#505050!important}
+:root:not([data-theme=light]) :is(.panel,#app-menu,dialog,.family-dialog-head,#profile-editor,.profile-head,.menu-level-head,.menu-detail-head){background-color:#303030!important;color:#f5f5f5!important}
+body :is(button,a):focus-visible{outline:2px solid white;outline-offset:-3px}
+body family-link :is(button,a):active{background:#414141}
+}
+:root[data-theme=dark]{--r2-bg:#212121!important;--r2-fg:#f5f5f5!important;--r2-muted:#bcbcbc!important;--r2-soft:#303030!important;--r2-line:#999!important;--r2-divider:#505050!important;--r2-primary:#f5f5f5!important;--r2-onPrimary:#212121!important}
+:root[data-theme=dark] dialog.schedule-dialog{--m-bg:#303030!important;--m-layer:#414141!important;background:#303030!important;color:#f5f5f5!important}
+</style><style id="optical-reflow">#app .shell-head{justify-content:flex-end} #app .shell-head .calendar-head{flex-basis:max-content;margin-inline-end:auto} #app .calendar-head .plan-month-trigger,#app .calendar-head .plan-month-trigger>span:last-child{overflow-wrap:break-word} #app .day-core .lesson-list .day-lesson :is(.adult-note-row,.prep07-student-note){padding-inline-start:max(var(--number),28px,1.75rem)} #app .day-core .lesson-list[data-title-layout=full] .day-lesson :is(.adult-note-row,.prep07-student-note){padding-inline-start:0} </style><style id="ui05-r1">/* R1: event is primary day content; preserve its date mark and full interval. */
+#app .non-school[data-school-kind=event]{color:var(--r2-fg);border-block-start:0;box-shadow:none;font-weight:500}
+#app .day-core>.non-school[data-school-kind=event]{font-size:var(--dg-type-lesson-day-size);line-height:var(--dg-type-lesson-day-leading);background:transparent;padding:.5rem 0}
+#app .non-school[data-school-kind=event] small{color:var(--r2-muted);font-size:.875rem;font-weight:400;line-height:1.375;margin-block-start:.125rem}
+#app .week-grid .non-school[data-school-kind=event]{font-size:var(--dg-type-lesson-week-size);line-height:var(--dg-type-lesson-week-leading)}
+/* Only the existing grouped week; desktop matrix and all lesson typography remain intact. */
+#app .week-grid.week-grouped .week-heading-button{justify-content:flex-start;align-items:center;align-content:center;text-align:start;gap:0 .25rem;padding-inline:0}
+#app .week-grid.week-grouped .week-heading-button .abbr{flex:0 0 auto;text-align:start}
+#app .week-grid.week-grouped [data-day][data-r2-kind] .day-num{inline-size:auto;flex:0 0 auto}
+#app .week-grid.week-grouped .week-heading-button .week-range{flex:0 1 auto;margin-inline-start:auto;text-align:end;min-inline-size:0}
+#app .week-grid.week-grouped .week-col+.week-col{margin-block-start:.5rem}
+</style><style id="ui05-r2">/* R2: shared month label; only actual actions are interactive. Reserve the existing
+   weekly statistics resource without a hidden focusable button or decorative glyph. */
+#app .calendar-head .context-date{display:flex;align-items:center;justify-content:center;min-block-size:44px}
+#app .calendar-head .calendar-month-label{min-inline-size:0;max-inline-size:100%;text-align:center;overflow-wrap:normal;word-break:normal}
+#app .calendar-head .calendar-year{white-space:nowrap}
+#app .calendar-head .plan-month-trigger{display:flex;justify-content:center;inline-size:100%;overflow-wrap:normal;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em;text-decoration-color:var(--dg-color-secondary)}
+#app .calendar-head .plan-month-trigger>span:last-child{overflow-wrap:normal}
+#app .head-tools .head-stat-slot{display:grid;place-items:center;flex:0 0 44px;inline-size:44px;min-block-size:44px}
+#app .head-tools .head-stat-slot>button{inline-size:44px;min-inline-size:44px;max-inline-size:44px}
+#app .shell-head .head-actions{display:flex;align-items:center;gap:2px;flex:0 0 auto;margin-inline-start:auto;max-inline-size:100%}
+#app .shell-head .head-actions .head-tools{margin-inline-start:0}
+/* R3: scoped palette for shared calendar adapters. No effect on statistics,
+   schedule subjects, preparation, settings, or other uses of --r2-rest. */
+:is(.day-nav,.week-grid,.schedule-dialog[data-st=month]){
+  --r2-event:#c6d6e2;
+  --calendar-rest-ink:#142219;
+}
+:root[data-theme=dark] :is(.day-nav,.week-grid,.schedule-dialog[data-st=month]){
+  --r2-rest:#42634d;
+  --calendar-rest-ink:#f5f5f5;
+  --r2-event:#546774;
+}
+</style><style id="prep-r5-approved">
+#app .prep-check{width:1.75rem;height:1.75rem;border-radius:.4375rem;background:var(--prep-fill);color:var(--prep-ink);border:1px solid currentColor}
+:root[data-theme=dark] #app .prep-row .prep-check{color:var(--prep-ink)}
+@media(forced-colors:active){#app .prep-check{background:ButtonFace;color:ButtonText;border-color:ButtonText}}
+</style></head>
 <body>
 <div class="ios-status-surface" aria-hidden="true"></div>
 <main id="app"></main>
@@ -4415,7 +4469,7 @@ const Locale = (() => {
   return Object.freeze({available,subjectIds,validPreference,resolve,apply,t,display,accessible,settingsText,displaySubject,accessibleSubject,error,errorText,subject,subjectLanguage,date,cap,statsText,statsDateRange,statsBreakLabel,messageParts,messageText,legacyOffLabel:catalogs.ru['day.off'],get current(){return current;},get school(){return school;},get registerName(){return register["app.title"];}});
 })();
 
-globalThis.CALENDAR = {"start":"2026-09-15","end":"2027-06-15","checked":"2026-11-24","status":"Confirmed","rules":[{"start":"2026-12-30","end":"2027-01-14","kind":"vacation","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/3523907","checked":"2026-11-24","labelKey":"calendar.rule.2026-12-30.vacation"},{"start":"2027-03-08","end":"2027-03-14","kind":"vacation","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/3523907","checked":"2026-11-24","labelKey":"calendar.rule.2027-03-08.vacation"},{"start":"2027-06-16","end":"2027-09-14","kind":"vacation","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/3664891","checked":"2026-11-24","additionalSources":["https://matsne.gov.ge/en/document/view/29248"],"labelKey":"calendar.rule.2027-06-16.vacation"},{"start":"2026-10-14","end":"2026-10-14","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2026-10-14.holiday"},{"start":"2026-11-23","end":"2026-11-23","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2026-11-23.holiday"},{"start":"2027-01-01","end":"2027-01-01","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-01-01.holiday"},{"start":"2027-01-02","end":"2027-01-02","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-01-02.holiday"},{"start":"2027-01-07","end":"2027-01-07","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-01-07.holiday"},{"start":"2027-01-19","end":"2027-01-19","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-01-19.holiday"},{"start":"2027-03-03","end":"2027-03-03","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-03-03.holiday"},{"start":"2027-03-08","end":"2027-03-08","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-03-08.holiday"},{"start":"2027-04-09","end":"2027-04-09","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-04-09.holiday"},{"start":"2027-05-09","end":"2027-05-09","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-05-09.holiday"},{"start":"2027-05-12","end":"2027-05-12","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-05-12.holiday"},{"start":"2027-05-17","end":"2027-05-17","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-05-17.holiday"},{"start":"2027-05-26","end":"2027-05-26","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-05-26.holiday"},{"start":"2027-08-28","end":"2027-08-28","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-08-28.holiday"},{"start":"2027-04-30","end":"2027-04-30","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","additionalSources":["https://www.oca.org/readings/daily/2027/05/02"],"labelKey":"calendar.rule.2027-04-30.holiday"},{"start":"2027-05-01","end":"2027-05-01","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","additionalSources":["https://www.oca.org/readings/daily/2027/05/02"],"labelKey":"calendar.rule.2027-05-01.holiday"},{"start":"2027-05-02","end":"2027-05-02","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","additionalSources":["https://www.oca.org/readings/daily/2027/05/02"],"labelKey":"calendar.rule.2027-05-02.holiday"},{"start":"2027-05-03","end":"2027-05-03","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","additionalSources":["https://www.oca.org/readings/daily/2027/05/02"],"labelKey":"calendar.rule.2027-05-03.holiday"}],"school":{"2026-12-18":{"status":"confirmed","kind":"event","labelKey":"calendar.school.bakuriani.2026-12-18","source":"owner-confirmed school announcement 2026-12-12"},"2026-12-19":{"status":"confirmed","kind":"event","labelKey":"calendar.school.bakuriani.2026-12-18","source":"owner-confirmed school announcement 2026-12-12"},"2026-12-20":{"status":"confirmed","kind":"event","labelKey":"calendar.school.bakuriani.2026-12-18","source":"owner-confirmed school announcement 2026-12-12"}},"sources":[{"id":"edu","title":"Закон об общем образовании, статья 7¹","url":"https://matsne.gov.ge/en/document/view/29248","checked":"2026-11-24"},{"id":"term","title":"Приказ №81/ნ, окончание года и летние каникулы","url":"https://matsne.gov.ge/ka/document/view/3664891","checked":"2026-11-24"},{"id":"vac","title":"Приказ №176/ნ, зимние и весенние каникулы","url":"https://matsne.gov.ge/ka/document/view/3523907","checked":"2026-11-24"},{"id":"law","title":"Трудовой кодекс Грузии, статья 30","url":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24"},{"id":"pascha","title":"Православная церковь в Америке, пасхалия на 2027 год","url":"https://www.oca.org/readings/daily/2027/05/02","checked":"2026-11-24"},{"id":"school","title":"Школа №142, Тбилиси","url":"https://142skola.edu.ge/","checked":"2026-11-24"},{"id":"eqe","title":"Решение совета по авторизации школ №1163798","url":"https://www.eqe.ge/ka/decisions/15573/show","checked":"2026-11-24"}],"termRules":[{"label":"Начало учебного года","start":"2026-09-15","end":"2026-09-15","status":"Confirmed","checked":"2026-11-24","source":"https://matsne.gov.ge/en/document/view/29248"},{"label":"Последний учебный день","start":"2027-06-15","end":"2027-06-15","status":"Confirmed","checked":"2026-11-24","source":"https://matsne.gov.ge/ka/document/view/3664891"}],"weeklyRule":{"label":"Обычная учебная неделя","days":[1,2,3,4,5],"start":"2026-09-15","end":"2027-06-15","status":"Confirmed","checked":"2026-11-24","source":"Предоставленный пользователем шаблон класса"},"limitations":[{"label":"Дополнительные выходные и переносы класса","start":"2026-09-15","end":"2027-06-15","status":"Unknown","checked":"2026-11-24","source":"https://142skola.edu.ge/"},{"label":"Мероприятия и сокращённые дни класса","start":"2026-09-15","end":"2027-06-15","status":"Unknown","checked":"2026-11-24","source":"https://142skola.edu.ge/"}],"bellSchedule":{"periods":[{"start":"2026-09-15","end":"2027-06-15","weekdays":[1,2,3,4,5],"source":"Предоставленная семьёй сетка звонков второй смены","status":"Confirmed","slots":{"0":["13:05","13:45"],"1":["14:00","14:40"],"2":["14:45","15:25"],"3":["15:30","16:10"],"4":["16:20","17:00"],"5":["17:05","17:45"],"6":["17:50","18:30"],"7":["18:35","19:15"]}}],"exceptions":{}}};
+globalThis.CALENDAR = {"start":"2026-09-15","end":"2027-06-15","checked":"2026-11-24","status":"Confirmed","rules":[{"start":"2026-12-30","end":"2027-01-14","kind":"vacation","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/3523907","checked":"2026-11-24","labelKey":"calendar.rule.2026-12-30.vacation"},{"start":"2027-03-08","end":"2027-03-14","kind":"vacation","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/3523907","checked":"2026-11-24","labelKey":"calendar.rule.2027-03-08.vacation"},{"start":"2027-06-16","end":"2027-09-14","kind":"vacation","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/3664891","checked":"2026-11-24","additionalSources":["https://matsne.gov.ge/en/document/view/29248"],"labelKey":"calendar.rule.2027-06-16.vacation"},{"start":"2026-10-14","end":"2026-10-14","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2026-10-14.holiday"},{"start":"2026-11-23","end":"2026-11-23","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2026-11-23.holiday"},{"start":"2027-01-01","end":"2027-01-01","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-01-01.holiday"},{"start":"2027-01-02","end":"2027-01-02","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-01-02.holiday"},{"start":"2027-01-07","end":"2027-01-07","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-01-07.holiday"},{"start":"2027-01-19","end":"2027-01-19","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-01-19.holiday"},{"start":"2027-03-03","end":"2027-03-03","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-03-03.holiday"},{"start":"2027-03-08","end":"2027-03-08","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-03-08.holiday"},{"start":"2027-04-09","end":"2027-04-09","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-04-09.holiday"},{"start":"2027-05-09","end":"2027-05-09","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-05-09.holiday"},{"start":"2027-05-12","end":"2027-05-12","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-05-12.holiday"},{"start":"2027-05-17","end":"2027-05-17","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-05-17.holiday"},{"start":"2027-05-26","end":"2027-05-26","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-05-26.holiday"},{"start":"2027-08-28","end":"2027-08-28","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","labelKey":"calendar.rule.2027-08-28.holiday"},{"start":"2027-04-30","end":"2027-04-30","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","additionalSources":["https://www.oca.org/readings/daily/2027/05/02"],"labelKey":"calendar.rule.2027-04-30.holiday"},{"start":"2027-05-01","end":"2027-05-01","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","additionalSources":["https://www.oca.org/readings/daily/2027/05/02"],"labelKey":"calendar.rule.2027-05-01.holiday"},{"start":"2027-05-02","end":"2027-05-02","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","additionalSources":["https://www.oca.org/readings/daily/2027/05/02"],"labelKey":"calendar.rule.2027-05-02.holiday"},{"start":"2027-05-03","end":"2027-05-03","kind":"holiday","status":"Confirmed","source":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24","additionalSources":["https://www.oca.org/readings/daily/2027/05/02"],"labelKey":"calendar.rule.2027-05-03.holiday"}],"school":{"2026-12-18":{"status":"confirmed","kind":"event","eventId":"bakuriani-2026-12-18","source":"owner-confirmed school announcement 2026-12-12"}},"sources":[{"id":"edu","title":"Закон об общем образовании, статья 7¹","url":"https://matsne.gov.ge/en/document/view/29248","checked":"2026-11-24"},{"id":"term","title":"Приказ №81/ნ, окончание года и летние каникулы","url":"https://matsne.gov.ge/ka/document/view/3664891","checked":"2026-11-24"},{"id":"vac","title":"Приказ №176/ნ, зимние и весенние каникулы","url":"https://matsne.gov.ge/ka/document/view/3523907","checked":"2026-11-24"},{"id":"law","title":"Трудовой кодекс Грузии, статья 30","url":"https://matsne.gov.ge/ka/document/view/1155567","checked":"2026-11-24"},{"id":"pascha","title":"Православная церковь в Америке, пасхалия на 2027 год","url":"https://www.oca.org/readings/daily/2027/05/02","checked":"2026-11-24"},{"id":"school","title":"Школа №142, Тбилиси","url":"https://142skola.edu.ge/","checked":"2026-11-24"},{"id":"eqe","title":"Решение совета по авторизации школ №1163798","url":"https://www.eqe.ge/ka/decisions/15573/show","checked":"2026-11-24"}],"termRules":[{"label":"Начало учебного года","start":"2026-09-15","end":"2026-09-15","status":"Confirmed","checked":"2026-11-24","source":"https://matsne.gov.ge/en/document/view/29248"},{"label":"Последний учебный день","start":"2027-06-15","end":"2027-06-15","status":"Confirmed","checked":"2026-11-24","source":"https://matsne.gov.ge/ka/document/view/3664891"}],"weeklyRule":{"label":"Обычная учебная неделя","days":[1,2,3,4,5],"start":"2026-09-15","end":"2027-06-15","status":"Confirmed","checked":"2026-11-24","source":"Предоставленный пользователем шаблон класса"},"limitations":[{"label":"Дополнительные выходные и переносы класса","start":"2026-09-15","end":"2027-06-15","status":"Unknown","checked":"2026-11-24","source":"https://142skola.edu.ge/"},{"label":"Мероприятия и сокращённые дни класса","start":"2026-09-15","end":"2027-06-15","status":"Unknown","checked":"2026-11-24","source":"https://142skola.edu.ge/"}],"bellSchedule":{"periods":[{"start":"2026-09-15","end":"2027-06-15","weekdays":[1,2,3,4,5],"source":"Предоставленная семьёй сетка звонков второй смены","status":"Confirmed","slots":{"0":["13:05","13:45"],"1":["14:00","14:40"],"2":["14:45","15:25"],"3":["15:30","16:10"],"4":["16:20","17:00"],"5":["17:05","17:45"],"6":["17:50","18:30"],"7":["18:35","19:15"]}}],"exceptions":{}},"events":[{"id":"bakuriani-2026-12-18","start":"2026-12-18","end":"2026-12-20","status":"confirmed","labelKey":"calendar.school.bakuriani.2026-12-18","source":"owner-confirmed school announcement 2026-12-12"}]};
 /* Shared by the portable document, PWA and tests. No browser state or clock in the resolver. */
 const Model = (() => {
   'use strict';
@@ -4638,6 +4692,20 @@ const Model = (() => {
         start:t?.[0]||null,end:t?.[1]||null};
     }).sort((a,b)=>a.slot-b.slot);
   }
+  function schoolEvents(calendar){
+    const events=[], declared=new Set(), invalid=new Set(), source=Array.isArray(calendar.events)?calendar.events:[];
+    for(const e of source){if(e&&typeof e.id==='string'){if(declared.has(e.id))invalid.add(e.id);declared.add(e.id);}}
+    for(const e of source){
+      if(!isConfirmed(e)||typeof e.id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,127}$/.test(e.id)||invalid.has(e.id)||!validDate(e.start)||!validDate(e.end)||e.end<e.start||!(e.labelKey||e.label))continue;
+      events.push({id:'event:'+e.id,kind:'event',date:e.start,end:e.end,labelKey:e.labelKey||null,label:e.label||'',time:validTime(e.time)?e.time:null,source:e.source||null});
+    }
+    for(const [date,sp] of Object.entries(calendar.school||{})){
+      if(!isConfirmed(sp)||sp.kind!=='event'||sp.eventId||!validDate(date))continue;
+      const id='legacy:'+date;
+      events.push({id:'event:'+id,kind:'event',date,end:date,labelKey:sp.labelKey||null,label:sp.label||'',time:validTime(sp.time)?sp.time:null,source:sp.source||null});
+    }
+    return events.sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id));
+  }
   function resolve(state,calendar,date,{semanticOnly=false}={}) {
     const template=weekly(state,date), {rule,uncertain}=calendarInfo(calendar,date);
     const school=(calendar.school||{})[date];
@@ -4647,7 +4715,10 @@ const Model = (() => {
     const explicit=!!(sp.kind||u.reopen||u.kind==='event');
     const unconfirmed=uncertain || !!(school && String(school.status).toLowerCase()!=='confirmed');
     const bells=resolveBells(state,calendar,date,u,sp,unconfirmed,explicit);
-    let {kind,label,labelKey,eventTime}=resolveDayKind(template,rule,sp,u,date);
+    const events=schoolEvents(calendar).filter(e=>e.date<=date&&date<=e.end);
+    const linked=sp.eventId?events.find(e=>e.id==='event:'+sp.eventId):null;
+    const effect=sp.eventId&&sp.kind==='event'?linked?{...sp,label:linked.label,labelKey:linked.labelKey,time:linked.date===date?linked.time:null}:{...sp,kind:'off',labelKey:'day.off'}:sp;
+    let {kind,label,labelKey,eventTime}=resolveDayKind(template,rule,effect,u,date);
     if(!validTime(eventTime))eventTime=null;
     const lessons=materializeLessons(slots,bells,date);
     const active=lessons.filter(l=>!l.canceled);
@@ -4657,7 +4728,7 @@ const Model = (() => {
     const unique=new Set(kind==='lessons'?active.map(l=>l.subject):[]);
     const offReason=kind!=='off'?null:allCanceled?'empty-lessons':u.kind==='off'||(!u.kind&&!u.reopen&&sp.kind==='off')?'explicit-off':'calendar-off';
     const day={date,kind,offReason,label:semanticOnly?'':labelKey?Locale.t(labelKey):label,labelKey,uncertain:unconfirmed, lessons:shown,
-      eventTime,readyCount:[...unique].filter(id=>state.readiness[date]?.[id]).length,
+      events,eventTime,readyCount:[...unique].filter(id=>state.readiness[date]?.[id]).length,
       subjectCount:unique.size,explicit, openEnded:!!rule&&!rule.end && kind==='off'};
     const override=sp.departure!=null?{time:sp.departure,source:'school'}:null;
     const plan=departurePlan(day,referenceDeparture(state,calendar),override,confirmedDay(state,calendar,day));
@@ -4801,10 +4872,13 @@ const Model = (() => {
     const target=confirmedLessons(state,calendar,addDays(out.today,1));
     return target?{kind:'prepare',target}:{kind:'uncertain_calendar'};
   }
-  // One completion policy for the day context and the read-only year projection.
+  // Confirmed completion of the planned interval is not evening preparation eligibility.
+  function lessonIntervalEnded(active,clock){
+    return active.length>0&&active.every(l=>validTime(l.start)&&validTime(l.end)&&l.start<l.end&&l.end<=clock);
+  }
   function lessonCompletion(day,active,clock){
     if(!active.length || active.some(l=>l.start&&l.end&&l.start<=clock&&clock<l.end))return null;
-    if(active.every(l=>l.start&&l.end)&&clock>=active.at(-1).end)return 'after';
+    if(lessonIntervalEnded(active,clock))return 'after';
     if(clock<config.evening||active.some(l=>l.start&&l.start>clock))return null;
     // A still actionable departure takes precedence in the existing context.
     if(!active.some(l=>l.start&&l.start<=clock)&&day.departurePlan.status.startsWith('manual')&&clock<=day.departure)return null;
@@ -4842,6 +4916,7 @@ const Model = (() => {
     if(day.kind==='off'){
       out.phase='off';out.canPrepareToday=false;
       out.relevantDate=out.nextDate&&!resolve(state,calendar,out.nextDate).uncertain?out.nextDate:out.today;
+      if(day.events.length)out.relevantDate=out.today;
       const target=confirmedLessons(state,calendar,addDays(out.today,1));
       if(!confirmedDay(state,calendar,day)||!target)return {kind:'uncertain_calendar'};
       if(vacationContext(state,calendar,out.today))return {kind:'vacation_days',target,amount:Math.round((Date.parse(target)-Date.parse(out.today))/86400000)};
@@ -4924,7 +4999,7 @@ const Model = (() => {
     const {threshold,first,uncertain,status}=uniformRequirement(state,calendar);
     if(status==='not-applicable'||today>calendar.end)return null;
     if(first&&today>first.date)return null;
-    if(prepare){if(!first||date!==first.date||today>first.date)return null;if(today===first.date){const start=first.departurePlan.firstActualStart;return !start||clock<start?'today':null;}return 'advance';}
+    if(prepare){if(!first||date!==first.date||today>first.date)return null;if(today===first.date){const boundary=first.departurePlan.effectiveTime||first.departurePlan.firstActualStart;return boundary&&clock>=boundary?null:'today';}return 'advance';}
     if(first&&today===first.date){const start=first.departurePlan.firstActualStart;return !start||clock<start?'today':null;}
     return today<threshold||uncertain||!first||today<first.date?'advance':null;
   }
@@ -4954,7 +5029,7 @@ const Model = (() => {
       const known=confirmedDay(state,c,day)&&!openUnknown,
         active=known&&day.kind==='lessons'?day.lessons.filter(l=>!l.canceled):[],
         kind=known?day.kind:'unknown',
-        completed=active.length>0&&(date<today||(date===today&&lessonCompletion(day,active,clock)!==null));
+        completed=active.length>0&&(date<today||(date===today&&lessonIntervalEnded(active,clock)));
       const restKind=kind==='off'?(vacation?'vacation':holiday?'holiday':weekend?'weekend':'other'):null;
       const result={date,kind,lessonCount:known?active.length:null,subjects:known?active.map(l=>l.subject):null,
         holiday,vacation,weekend,uncertain:!known,completed,today:date===today,restKind};
@@ -5062,10 +5137,10 @@ const Model = (() => {
     const day=resolve(state,calendar,date),{rule}=calendarInfo(calendar,date),u=state.dateOverrides[date]||{},school=calendar.school?.[date];
     const schoolKind=isConfirmed(school)?school.kind:null;
     const offReason=day.kind!=='off'?null:u.kind==='off'||u.reopen||(!rule&&!schoolKind&&day.lessons.length&&day.lessons.every(l=>l.canceled))?'off':schoolKind==='off'?'off':rule?.kind==='vacation'?'vacation':rule?'off':weekday(date)>5?'weekend':'off';
-    return {date,kind:day.kind,offReason,uncertain:day.uncertain||openBreakUnknown(state,calendar,day,today),openEnded:day.openEnded,label:day.label,local:hasLocalChanges(state,date),note:state.personalNotes.some(n=>n.date===date)};
+    return {date,kind:day.kind,events:day.events,offReason,uncertain:day.uncertain||openBreakUnknown(state,calendar,day,today),openEnded:day.openEnded,label:day.label,local:hasLocalChanges(state,date),note:state.personalNotes.some(n=>n.date===date)};
   }
   return Object.freeze({subjects,base,config,positions,slotOk,defaults,validate,normalizeNote,memoTextLimit,writeMemo,memoAttached,memoEvidence,reconcileMemos,monthDates,daySummary,hasLocalChanges,addDays,weekday,monday,localNow,
-    resolve,context,confirmedDay,yearStatistics,uniformRequirement,uniformNotice,lessonCompletion,temporalSurface,viewMessage,messageText,messageParts,firstKnownStart,departureFits,referenceDeparture,departurePlan,preparationEligible,preparationWritable,toggleReady,toggleMark,profileBells,validDate,validTime,validBells,lessonNumber,settings});
+    resolve,context,confirmedDay,yearStatistics,uniformRequirement,uniformNotice,lessonCompletion,lessonIntervalEnded,schoolEvents,temporalSurface,viewMessage,messageText,messageParts,firstKnownStart,departureFits,referenceDeparture,departurePlan,preparationEligible,preparationWritable,toggleReady,toggleMark,profileBells,validDate,validTime,validBells,lessonNumber,settings});
 })();
 if (typeof module!=='undefined'&&module.exports) module.exports=Model;
 if (typeof window!=='undefined') window.Model=Model;
@@ -5091,7 +5166,7 @@ const SchoolVisual=Object.freeze({
           else kind='extra';
         }
       }
-      const result=Object.freeze({kind,known:kind!=='unknown',holiday:finite(date,'holiday')});if(cache.size>=2048)cache.delete(cache.keys().next().value);cache.set(date,result);return result;
+      const result=Object.freeze({kind:actual.events.length&&kind!=='unknown'?'event':kind,dayKind:kind,known:kind!=='unknown',holiday:finite(date,'holiday')});if(cache.size>=2048)cache.delete(cache.keys().next().value);cache.set(date,result);return result;
     };
   }
 });
@@ -5776,6 +5851,18 @@ globalThis.Editor = (() => {
     if(warningNode.textContent!==text){warningNode.textContent=text;requestWeekLayout();}
   }
   let selected = null, selection = 'auto', scheduleView = 'day', preparationDate = null, timer, toastTimer;
+  // Q42: reload-only, tab-local navigation context; never a personal preference or a resumed task.
+  const reloadDateKey='raspison.school-fork.navigation.v1:'+location.pathname;
+  function rememberReloadDate(date){
+    try{if(date===null)sessionStorage.removeItem(reloadDateKey);else sessionStorage.setItem(reloadDateKey,date);}catch{}
+  }
+  try{
+    const nav=performance.getEntriesByType?.('navigation')?.[0];
+    const reload=nav?nav.type==='reload':performance.navigation?.type===1;
+    const date=reload?sessionStorage.getItem(reloadDateKey):null;
+    if(Model.validDate(date)&&Model.validDate(Model.monday(date))&&Model.validDate(Model.addDays(Model.monday(date),6))){selected=date;selection='manual';}
+    else rememberReloadDate(null);
+  }catch{}
   let clock, renderedClock, pointerActive = false, pending = false;
   let statsContext=null;
   let commitBusy=false,saveError=null,externalPending=!!storageIssue,syncingState=false;
@@ -5959,7 +6046,7 @@ globalThis.Editor = (() => {
   if(channel)channel.onmessage=()=>reconcileExternal();
   function choose(date) {
     if(Editor.contextualBlocked(()=>choose(date))||statsContext||commitBusy||document.querySelector('dialog[open]')||!Model.validDate(date)||!Model.validDate(Model.monday(date))||!Model.validDate(Model.addDays(Model.monday(date),6)))return;
-    if(inlineMemo&&!leaveInline())return;if(date!==selected){const ctx=Model.context(state,CALENDAR,now()),keep=preparing()&&canPrepare(resolved(date),ctx);selected=date;preparationDate=keep?date:null;selection=keep?'manual':date===autoDate(ctx)?'auto':'manual';}refresh();
+    if(inlineMemo&&!leaveInline())return;if(date!==selected){const ctx=Model.context(state,CALENDAR,now()),keep=preparing()&&canPrepare(resolved(date),ctx);selected=date;preparationDate=keep?date:null;selection=keep?'manual':date===autoDate(ctx)?'auto':'manual';rememberReloadDate(date===autoDate(ctx)?null:date);}refresh();
   }
   function now() {return typeof window.SCHEDULE_CLOCK==='function'?window.SCHEDULE_CLOCK():new Date()}
   function resolved(date) {return Model.resolve(state,CALENDAR,date)}
@@ -5971,7 +6058,8 @@ globalThis.Editor = (() => {
     if(adultContext()||view()!=='day')return;
     if(preparing()){const current=Model.context(state,CALENDAR,now());preparationDate=null;selection=selected===autoDate(current)?'auto':'manual';refresh();return;}
     const current=Model.context(state,CALENDAR,now());
-    if(!canPrepare(resolved(selected),current)){refresh();return;}
+    const day=resolved(selected);
+    if(storageIssue||Editor.contextualUnresolved()||!Model.confirmedDay(state,CALENDAR,day)||!canPrepare(day,current)){refresh();return;}
     preparationDate=selected;selection='manual';refresh();
   }
   // The endpoint positions, not the first/last known times, determine the range.
@@ -6034,37 +6122,51 @@ globalThis.Editor = (() => {
   }
   const calendarPerspective=(()=>{
     const annualRules=Object.freeze([]);
-    let key=null, date=null, knownKey=null, result=null;
-    return (s,ctx,at,known)=>{
-      if(key===s&&date===ctx.today&&knownKey===known)return result;
+    let key=null, date=null, trustedKey=null, result=null;
+    return (s,ctx,at,trusted=true)=>{
+      if(key===s&&date===ctx.today&&trustedKey===trusted)return result;
       const facts=annualPerspective(ctx.today,annualRules);
-      if(known){const p=Model.yearStatistics(s,CALENDAR,at),add=Model.addDays;
-      const {first,threshold}=Model.uniformRequirement(s,CALENDAR);
-      if(first)facts.push({id:'uniform',kind:'requirement',date:first.date,threshold,departure:first.departurePlan.effectiveTime,start:first.departurePlan.firstActualStart});
-      for(let i=1;i<=7;i++){const d=Model.resolve(s,CALENDAR,add(ctx.today,i));if(d.kind==='event'&&Model.confirmedDay(s,CALENDAR,d))facts.push({id:'event:'+d.date,kind:'event',date:d.date,label:d.label,labelKey:d.labelKey,time:d.eventTime});}
-      const nb=p.nextBreak;if(nb.status==='upcoming'&&nb.intervalStatus==='known'&&nb.waitStatus==='known')facts.push({id:'rest:'+nb.start,kind:'rest',date:nb.start,labelKey:nb.labelKey});
-      if(p.coverage.status==='known'){const school=p.days.filter(r=>r.lessonCount>0&&!r.uncertain),ord=school.findIndex(r=>r.date===ctx.today)+1;if(ord>0&&(ord===Math.ceil(school.length/2)||ord===100))facts.push({id:'milestone:'+ctx.today,kind:'milestone',date:ctx.today,label:ord===Math.ceil(school.length/2)?'half':'100'});}
+      facts.push(...Model.schoolEvents(CALENDAR).filter(e=>e.end>=ctx.today&&e.date<=Model.addDays(ctx.today,7)));
+      if(trusted){const p=Model.yearStatistics(s,CALENDAR,at);
+        const {first,threshold}=Model.uniformRequirement(s,CALENDAR);
+        if(first)facts.push({id:'uniform',kind:'requirement',date:first.date,threshold,departure:first.departurePlan.effectiveTime,start:first.departurePlan.firstActualStart});
+        const nb=p.nextBreak;if(nb.status==='upcoming'&&nb.intervalStatus==='known'&&nb.waitStatus==='known')facts.push({id:'rest:'+nb.start,kind:'rest',date:nb.start,labelKey:nb.labelKey});
+        if(p.coverage.status==='known'){const school=p.days.filter(r=>r.lessonCount>0&&!r.uncertain),ord=school.findIndex(r=>r.date===ctx.today)+1;if(ord>0&&(ord===Math.ceil(school.length/2)||ord===100))facts.push({id:'milestone:'+ctx.today,kind:'milestone',date:ctx.today,label:ord===Math.ceil(school.length/2)?'half':'100'});}
       }
-      key=s;date=ctx.today;knownKey=known;return result=facts;
+      key=s;date=ctx.today;trustedKey=trusted;return result=facts;
     };
   })();
   function informationRoutes(x){
-    const {adult,dayView,prep,day,ctx,selection,known,trusted,events}=x;
+    const {adult,dayView,prep,day,ctx,trusted,events}=x;
     const upcoming=[],urgent=[];let insight=null;
-    if(!dayView||!trusted)return {upcoming,urgent,insight,entry:0};
+    if(!dayView)return {upcoming,urgent,insight,entry:0};
     const profile=adult?{requirement:14,event:7,rest:14,anniversary:7}:{requirement:3,event:2,rest:3,anniversary:3};
-    for(const e of events){const n=Math.round((Date.parse(e.date)-Date.parse(ctx.today))/86400000);
+    const ids=new Set();
+    for(const e of events){
+      if(ids.has(e.id))continue;ids.add(e.id);
+      if(!trusted&&!['event','anniversary'].includes(e.kind))continue;
+      const n=Math.round((Date.parse(e.date)-Date.parse(ctx.today))/86400000);
+      if(e.kind==='event'){
+        const end=e.end||e.date;if(end<ctx.today||n>profile.event||prep)continue;
+        // A selected Day already provides the full interval. Candidate is still derived.
+        if(day.date>=e.date&&day.date<=end&&day.events?.some(a=>a.id===e.id))continue;
+        upcoming.push(e);continue;
+      }
       if(n<0)continue;
-      // Social dates are independent of school coverage, including summer vacation.
-      if(e.kind==='anniversary'){if(!prep&&selection==='auto'&&n<=profile.anniversary)upcoming.push(e);continue;}
-      if(!known||day.date<ctx.today)continue;
-      if(e.kind==='requirement'&&n===0&&day.date===ctx.today){const boundary=e.departure||e.start;if(boundary&&ctx.clock<boundary)urgent.push(e);else if(!boundary&&!prep&&selection==='auto'&&!['lesson','break','after','prepare'].includes(ctx.phase))upcoming.push(e);continue;}
-      if(prep||selection!=='auto')continue;
-      if(n>0&&n<=profile[e.kind]&&(e.kind==='requirement'||e.date!==day.date))upcoming.push(e);
-      if(n===0&&e.kind==='milestone'&&day.date===ctx.today)insight=e;
+      if(e.kind==='requirement'&&n===0){
+        const boundary=e.departure||e.start;
+        if(boundary&&ctx.clock<boundary&&(!prep||day.date===e.date))urgent.push(e);
+        else if(!boundary&&!prep&&!['lesson','break','after','prepare'].includes(ctx.phase))upcoming.push(e);
+        continue;
+      }
+      if(prep)continue;
+      if(e.kind==='anniversary'&&n<=profile.anniversary)upcoming.push(e);
+      else if(n>0&&n<=profile[e.kind])upcoming.push(e);
+      else if(n===0&&e.kind==='milestone')insight=e;
     }
     upcoming.sort((a,b)=>a.date.localeCompare(b.date)||a.kind.localeCompare(b.kind)||a.id.localeCompare(b.id));
-    return {upcoming,urgent,insight,entry:upcoming.filter(e=>e.kind==='requirement'||e.kind==='event'||e.kind==='anniversary').length};
+    // Entry counts the visible unique perspective facts, including rest. Insight is separate.
+    return {upcoming,urgent,insight,entry:upcoming.length};
   }
   function informationPolicy(x){
     const {adult,dayView,prep,day,ctx,active,selection,facts,visible,eligible,known,trusted,weatherTargets,weatherPoints,weatherSnapshot,progress,protectedOwner,prepUniform,todayOff,revision,at}=x;
@@ -6078,14 +6180,16 @@ globalThis.Editor = (() => {
     const eventUncertainty=dayView&&!prep&&!adult&&selection==='auto'&&day.date>ctx.today&&day.kind==='event'&&known&&facts.kind==='uncertain_calendar'&&!facts.today&&!!day.departurePlan.effectiveTime;
     if(eventUncertainty){message={kind:'departure_at',target:day.departurePlan.effectiveTime};reason='event-departure-with-uncertainty';}
     // Keep facts and operative countdown independent of calendar perspective.
-    if(dayView&&!prep&&adult&&day.date===ctx.today&&ctx.phase==='after'&&known)message={kind:'after'};
+    if(dayView&&!prep&&adult&&day.date===ctx.today&&ctx.phase==='after'&&known){message={kind:'after'};reason='applicable';}
     if(dayView&&!prep&&day.date===ctx.today&&message.kind==='departure'&&message.amount>60)message={kind:'departure_at',target:message.target};
     const jump=!prep&&!visible?{date:ctx.today,action:'jump'}:null,plan=day.departurePlan;
     const departureEdit=false;
     if(!trusted){message={kind:'none'};reason='unverified';}
     const departureWarning=dayView&&!prep&&day.date>=ctx.today&&day.kind!=='off'&&plan.status!=='unknown'?(plan.overrideConflict?'editor.departureConflict':plan.status==='manual_unverified'?'editor.departureUnverified':null):null;
+    if(dayView&&!prep&&!known&&day.date>=ctx.today&&trusted&&!adult){message={kind:'uncertain_calendar',today:true};reason='unverified-selected-day';}
+    const completionUncertain=dayView&&!prep&&trusted&&known&&day.date===ctx.today&&day.kind==='lessons'&&ctx.phase==='prepare';
     const routes=informationRoutes(x);
-    return {task,date:day.date,message,reason,departureEdit,departureWarning:trusted?departureWarning:null,eventUncertainty:trusted&&eventUncertainty,protectedOwner,progress:dayView&&!prep&&trusted&&known?progress:null,uniform:routes.urgent.length?'today':prep&&trusted?prepUniform:null,todayOff:dayView&&!prep&&trusted&&selection==='auto'&&day.date!==ctx.today&&todayOff,revision,at,selection,preparation:dayView&&!adult&&(prep||eligible),preparing:prep,preparationUnconfirmed:prep&&!known,preparationClosed:prep&&!eligible,unknownPlan:dayView&&adult&&!prep&&!known,jump,weatherTargets:dayView&&!prep&&trusted?weatherTargets:[],weatherPoints:dayView&&!prep&&trusted?weatherPoints:[],weatherSnapshot,...routes,adult,clock:ctx.clock,today:ctx.today,currentLesson:trusted?ctx.currentLesson:null};
+    return {task,date:day.date,message,reason,completionUncertain,departureEdit,departureWarning:trusted?departureWarning:null,eventUncertainty:trusted&&eventUncertainty,protectedOwner,progress:dayView&&!prep&&trusted&&known?progress:null,uniform:routes.urgent.length?'today':prep&&trusted?prepUniform:null,todayOff:dayView&&!prep&&trusted&&selection==='auto'&&day.date!==ctx.today&&todayOff,revision,at,selection,preparation:dayView&&!adult&&(prep||(eligible&&known&&trusted)),preparing:prep,preparationUnconfirmed:prep&&!known,preparationClosed:prep&&!eligible,unknownPlan:dayView&&adult&&!prep&&!known,jump,weatherTargets:dayView&&!prep&&trusted?weatherTargets:[],weatherPoints:dayView&&!prep&&trusted?weatherPoints:[],weatherSnapshot,...routes,adult,clock:ctx.clock,today:ctx.today,currentLesson:trusted?ctx.currentLesson:null};
   }
   function captureInformation(at=now(),ctx=Model.context(state,CALENDAR,at),day=resolved(selected),days=daysInWeek(selected)){
     const adult=adultContext(),dayView=view()==='day',prep=preparing(),trusted=!storageIssue&&!Editor.contextualUnresolved();
@@ -6096,15 +6200,20 @@ globalThis.Editor = (() => {
     return informationPolicy({adult,dayView,prep,day,ctx,active,selection,trusted,
       revision,at:at.getTime(),prepUniform:prep?Model.uniformNotice(state,CALENDAR,at,day.date,true):null,todayOff:(()=>{const today=resolved(ctx.today);return today.kind==='off'&&today.offReason!=='calendar-off'&&Model.confirmedDay(state,CALENDAR,today);})(),
       facts:(()=>{const facts=Model.viewMessage(state,CALENDAR,ctx,day.date,selection==='manual');return !adult&&selection==='auto'&&day.date!==ctx.today&&['prepare','next_school_date','vacation_days'].includes(facts.kind)&&facts.target!==day.date?Model.viewMessage(state,CALENDAR,ctx,day.date,true):facts;})(),
-      visible:days.some(d=>d.date===ctx.today),eligible:canPrepare(day,ctx),known,weatherTargets,weatherSnapshot,weatherPoints,events:dayView&&trusted?calendarPerspective(state,ctx,at,known):[],progress:dayView&&day.date===ctx.today?Model.temporalSurface(day,ctx):null,protectedOwner:ownsPresentation()});
+      visible:days.some(d=>d.date===ctx.today),eligible:canPrepare(day,ctx),known,weatherTargets,weatherSnapshot,weatherPoints,events:dayView?calendarPerspective(state,ctx,at,trusted):[],progress:dayView&&day.date===ctx.today?Model.temporalSurface(day,ctx):null,protectedOwner:ownsPresentation()});
   }
   function infoWords(key){return ({ru:{upcoming:'Предстоит',events:'События',more:'Другие события',uniform:'Обязательная школьная форма',half:'Сегодня — экватор учебного года',hundred:'Сегодня — 100-й учебный день',next:'до следующего урока',after:'Занятия закончились по расписанию',scheduled:'По расписанию',exit:'Выход',back:'К расписанию',offToday:'Занятий сегодня нет'},uk:{upcoming:'Попереду',events:'Події',more:'Інші події',uniform:'Обов’язкова шкільна форма',half:'Сьогодні — екватор навчального року',hundred:'Сьогодні — 100-й навчальний день',next:'до наступного уроку',after:'Заняття закінчилися за розкладом',scheduled:'За розкладом',exit:'Вихід',back:'До розкладу',offToday:'Сьогодні занять немає'},ka:{upcoming:'წინ გველის',events:'მოვლენები',more:'სხვა მოვლენები',uniform:'სავალდებულო სასკოლო ფორმა',half:'დღეს სასწავლო წლის შუა წერტილია',hundred:'დღეს მე-100 სასწავლო დღეა',next:'შემდეგ გაკვეთილამდე',after:'გაკვეთილები განრიგის მიხედვით დასრულდა',scheduled:'განრიგის მიხედვით',exit:'გასვლა',back:'განრიგთან დაბრუნება',offToday:'დღეს გაკვეთილები არ არის'}}[Locale.current]||{})[key]||key;}
-  function upcomingEntry(info){if(!info.entry)return null;const n=info.entry,form=new Intl.PluralRules(Locale.current).select(n),units={ru:{one:'событие',few:'события',many:'событий',other:'события'},uk:{one:'подія',few:'події',many:'подій',other:'події'},ka:{one:'მოვლენა',other:'მოვლენა'}},u=units[Locale.current]||units.ru,label=infoWords(info.upcoming.some(e=>e.date===info.today)?'events':'upcoming')+' · '+n+' '+(u[form]||u.other);const b=controlRole(button(label,'upcoming'),'C04',null,'nav');b.className='day-info-entry';b.append(node('span','',label),node('span','','↓'));b.setAttribute('aria-controls','day-upcoming');return b;}
+  function eventRange(e){
+    if(!e.end||e.end===e.date)return formatted('monthDay',e.date);
+    if(e.date.slice(0,7)===e.end.slice(0,7))return Number(e.date.slice(8))+'–'+formatted('monthDay',e.end);
+    return formatted('monthDay',e.date)+' – '+formatted('monthDay',e.end);
+  }
+  function upcomingEntry(info){if(!info.entry)return null;const n=info.entry,form=new Intl.PluralRules(Locale.current).select(n),units={ru:{one:'событие',few:'события',many:'событий',other:'события'},uk:{one:'подія',few:'події',many:'подій',other:'події'},ka:{one:'მოვლენა',other:'მოვლენა'}},u=units[Locale.current]||units.ru,label=infoWords(info.upcoming.some(e=>e.date<=info.today&&info.today<=(e.end||e.date))?'events':'upcoming')+' · '+n+' '+(u[form]||u.other);const b=controlRole(button(label,'upcoming'),'C04',null,'nav');b.className='day-info-entry';b.append(node('span','',label),node('span','','↓'));b.setAttribute('aria-controls','day-upcoming');return b;}
   function upcomingSurface(info){
     if(!info.upcoming.length&&!info.insight)return null;
-    const zone=node('section','day-upcoming');zone.id='day-upcoming';zone.dataset.route='perspective';zone.dataset.signature=JSON.stringify([Locale.current,info.upcoming,info.insight]);zone.dataset.scope=JSON.stringify([info.adult,info.selection==='auto'?'auto':info.date]);zone.dataset.events=JSON.stringify([...info.upcoming.map(e=>e.id),...(info.insight?[info.insight.id]:[])]);
-    if(info.upcoming.length){const h=node('h2','',infoWords(info.upcoming.some(e=>e.date===info.today)?'events':'upcoming'));h.id='day-upcoming-heading';h.tabIndex=-1;zone.append(h);
-      const list=node('ul','day-upcoming-list');const append=(parent,e)=>{const item=node('li','day-upcoming-item'),t=node('time','upcoming-date');t.dateTime=e.date;t.setAttribute('aria-label',formatted('monthDay',e.date));t.append(node('span','upcoming-day',String(+e.date.slice(8))),node('span','upcoming-month',formatted('month',e.date)));let label=e.kind==='requirement'?infoWords('uniform'):e.kind==='rest'?Locale.statsBreakLabel(e.labelKey):e.kind==='anniversary'?e.labels[Locale.current]:e.labelKey?Locale.display(e.labelKey):e.label||Locale.display('day.event');const detail=node('div','upcoming-detail');detail.append(node('span','upcoming-name',label));if(e.time)detail.append(node('span','upcoming-time',e.time));item.append(t,detail);parent.append(item);};
+    const zone=node('section','day-upcoming');zone.id='day-upcoming';zone.dataset.route='perspective';zone.dataset.signature=JSON.stringify([Locale.current,info.upcoming,info.insight]);zone.dataset.scope=JSON.stringify([info.adult]);zone.dataset.events=JSON.stringify([...info.upcoming.map(e=>e.id),...(info.insight?[info.insight.id]:[])]);
+    if(info.upcoming.length){const h=node('h2','',infoWords(info.upcoming.some(e=>e.date<=info.today&&info.today<=(e.end||e.date))?'events':'upcoming'));h.id='day-upcoming-heading';h.tabIndex=-1;zone.append(h);
+      const list=node('ul','day-upcoming-list');const append=(parent,e)=>{const item=node('li','day-upcoming-item'),t=node('time','upcoming-date');item.dataset.eventId=e.id;t.dateTime=e.date;t.setAttribute('aria-label',eventRange(e));const sameMonth=e.end&&e.end.slice(0,7)===e.date.slice(0,7);t.append(node('span','upcoming-day',sameMonth&&e.end!==e.date?Number(e.date.slice(8))+'–'+Number(e.end.slice(8)):String(+e.date.slice(8))),node('span','upcoming-month',formatted('month',e.date)));if(e.end&&e.end!==e.date&&!sameMonth)t.append(node('span','upcoming-month','– '+formatted('monthDay',e.end)));let label=e.kind==='requirement'?infoWords('uniform'):e.kind==='rest'?Locale.statsBreakLabel(e.labelKey):e.kind==='anniversary'?e.labels[Locale.current]:e.labelKey?Locale.display(e.labelKey):e.label||Locale.display('day.event');const detail=node('div','upcoming-detail');detail.append(node('span','upcoming-name',label));if(e.time)detail.append(node('span','upcoming-time',e.time));item.append(t,detail);parent.append(item);};
       info.upcoming.slice(0,3).forEach(e=>append(list,e));zone.append(list);
       if(info.upcoming.length>3){const d=node('details','');d.append(controlRole(node('summary','',infoWords('more')+' · '+(info.upcoming.length-3)),'C05'));const rest=node('ul','day-upcoming-list');info.upcoming.slice(3).forEach(e=>append(rest,e));d.append(rest);zone.append(d);}
     }
@@ -6133,7 +6242,7 @@ globalThis.Editor = (() => {
     const body=root.querySelector('.schedule-content[data-view=day]');if(!body)return;
     const context=perspectiveContext();let changed=false;
     const old=body.querySelector(':scope > .day-upcoming'),oldEntry=body.querySelector(':scope > .day-info-entry'),next=upcomingSurface(info),entry=upcomingEntry(info);
-    for(const [a,b,insert] of [[old,next,n=>body.append(n)],[oldEntry,entry,n=>{const core=body.querySelector('.day-core');if(core)core.before(n);else body.append(n)}]]){
+    for(const [a,b,insert] of [[old,next,n=>body.append(n)],[oldEntry,entry,n=>{const core=body.querySelector('.day-core');if(core)core.after(n);else body.append(n)}]]){
       if(a?.outerHTML===b?.outerHTML||a?.dataset.signature&&a.dataset.signature===b?.dataset.signature&&a.getAttribute('aria-hidden')!=='true')continue;
       if(info.protectedOwner){if(a)a.setAttribute('aria-hidden','true');pending=true;continue;}
       if(a&&b){const focused=a.matches('button')&&a===document.activeElement;a.replaceWith(b);if(focused)b.focus({preventScroll:true});}else if(a){const focused=a===document.activeElement;a.remove();if(focused)restoreLogicalFocus(null);}else if(b)insert(b);changed=true;
@@ -6154,7 +6263,7 @@ globalThis.Editor = (() => {
   }
   function preparationContent(day){
     const result=node('section','prep-content'),ids=[...new Set(day.lessons.filter(l=>!l.canceled).map(l=>l.subject))];
-    const disabled=!!storageIssue||!Model.preparationWritable(state,CALENDAR,day,clock.today,clock.clock),ready=id=>!!state.readiness[day.date]?.[id];
+    const disabled=!!storageIssue||Editor.contextualUnresolved()||!Model.preparationWritable(state,CALENDAR,day,clock.today,clock.clock),ready=id=>!!state.readiness[day.date]?.[id];
     for(const finished of [false,true]){
       const group=node('section',finished?'prep-done':'prep-work');
       group.setAttribute('aria-label',finished?prepWords('done'):Locale.t('app.preparation'));
@@ -6184,23 +6293,15 @@ globalThis.Editor = (() => {
     return days;
   }
   // One calendar context; no repeated full date or persistent instructions.
-  // Measure the real localized date and actions before sharing the top row.
-  let headerObserver;
-  function arrangeMonth(h,tools,calendar,title,settings){
-    headerObserver?.disconnect();
-    if(!settings || !window.ResizeObserver)return;
-    const update=()=>{
-      if(!h.isConnected)return;
-      const left=Math.ceil(tools.getBoundingClientRect().right)+8;
-      const room=settings.getBoundingClientRect().left-8-left;
-      const range=document.createRange();range.selectNodeContents(title);
-      const required=Math.max(range.getBoundingClientRect().width,title.scrollWidth);
-      const fits=room>=required+96 && title.scrollHeight<=48 && range.getClientRects().length<=1;
-      h.style.setProperty('--month-left',left+'px');
-      h.classList.toggle('inline-month',fits);
-    };
-    headerObserver=new ResizeObserver(update);
-    for(const el of [h,tools,title])headerObserver.observe(el);
+  // One month heading; capability changes the control, never the label or theme.
+  function calendarMonthHeading(month,year,canOpen) {
+    const title=node('h1','context-date'),label=node('span','calendar-month-label',month);
+    if(year){label.append(document.createTextNode(' '),node('span','calendar-year',year.trim()));}
+    if(canOpen){
+      const open=controlRole(button(Locale.t('plan.open')+' · '+month+year,'month'),'C13');
+      open.className='plan-month-trigger';open.setAttribute('aria-haspopup','dialog');open.title=Locale.t('plan.open');open.append(label);title.append(open);
+    }else title.append(label);
+    return title;
   }
   function header(days) {
     const h=node('header','shell-head'), calendar=node('div','calendar-head');
@@ -6211,13 +6312,25 @@ globalThis.Editor = (() => {
     const year=yearCross?' '+first.slice(0,4)+'–'+last.slice(0,4):first.slice(0,4)!==clock.today.slice(0,4)?' '+first.slice(0,4):'';
     const prev=controlRole(button(Locale.t('app.prevWeek'),'prev-week'),'C03');prev.innerHTML='<svg class="control-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>';prev.className='week-arrow';
     const next=controlRole(button(Locale.t('app.nextWeek'),'next-week'),'C03');next.innerHTML='<svg class="control-glyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';next.className='week-arrow';
-    const title=node('h1','context-date');if(adultContext()&&!preparing()){const open=controlRole(button(Locale.t('plan.open')+' · '+month+year,'month'),'C13');open.className='plan-month-trigger';open.setAttribute('aria-haspopup','dialog');open.title=Locale.t('plan.open');open.append(icon('calendar'),node('span','',month+year));title.append(open);}else title.textContent=month+year;
+    const title=calendarMonthHeading(month,year,adultContext()&&!preparing());
     calendar.append(prev,title,next);
     const tools=node('div','head-tools'),target=view()==='week'?Locale.t('app.day'):Locale.t('app.week');
-    const v=controlRole(button(target,'view'),'C04',null,'nav');v.title=Locale.t('app.switchView');v.append(icon(view()==='week'?'day':'week'),node('span','mode-label',target));
-    if(view()==='week'){const b=controlRole(button(Locale.statsText('stats.open'),'statistics'),'C03');b.title=Locale.statsText('stats.open');b.append(icon('statistics'));tools.append(b);}
+    const v=node('div','view-pair');v.setAttribute('role','group');v.setAttribute('aria-label',Locale.t('app.switchView'));
+    for(const mode of ['day','week']){const selected=view()===mode,label=Locale.t('app.'+mode),opt=button(label,selected?null:'view');opt.title=label;opt.setAttribute('aria-pressed',String(selected));opt.append(icon(mode));v.append(opt)}
+    const statsSlot=node('div','head-stat-slot');
+    if(view()==='week'){const b=controlRole(button(Locale.statsText('stats.open'),'statistics'),'C03');b.title=Locale.statsText('stats.open');b.append(icon('statistics'));statsSlot.append(b);}
+    else statsSlot.setAttribute('aria-hidden','true');
+    tools.append(statsSlot);
     tools.append(v);
-    const settings=window.RaspisonDelivery?.menuControl();h.append(tools,calendar);if(settings)h.append(settings);arrangeMonth(h,tools,calendar,title,settings);return h;
+    const actions=node('div','head-actions'),settings=window.RaspisonDelivery?.menuControl();actions.append(tools);if(settings)actions.append(settings);h.append(calendar,actions);return h;
+  }
+  function confirmedTimeChange(day){
+    if(day.kind!=='lessons'||!Model.confirmedDay(state,CALENDAR,day))return false;
+    const sp=CALENDAR.school?.[day.date],ex=CALENDAR.bellSchedule?.exceptions?.[day.date];
+    const confirmed=x=>String(x?.status).toLowerCase()==='confirmed';
+    if(!(confirmed(sp)&&sp.bells!=null)&&!confirmed(ex))return false;
+    const nominal=Model.profileBells(state,day.date,{...CALENDAR,bellSchedule:{...CALENDAR.bellSchedule,exceptions:{}}});
+    return day.lessons.some(l=>!l.canceled&&nominal[l.slot]&&((l.start&&l.start!==nominal[l.slot][0])||(l.end&&l.end!==nominal[l.slot][1])));
   }
   function operational(day,info) {
     const out=node('div','operational');
@@ -6233,10 +6346,12 @@ globalThis.Editor = (() => {
     }else if(parts.text)out.append(node('span',message.kind.startsWith('uncertain_')?'caution':message.amount!=null||message.kind==='leave'?'emphasis':'',parts.text));
     for(const item of out.children)item.dataset.infoRole='primary';
 
+    if(confirmedTimeChange(day))out.append(node('small','caution schedule-time-changed',({ru:'Время занятий изменено',uk:'Час занять змінено',ka:'გაკვეთილების დრო შეიცვალა'})[Locale.current]||'Время занятий изменено'));
+    if(info.completionUncertain)out.append(node('small','caution',Locale.t('timer.uncertain_time')));
     if(info.eventUncertainty)out.append(node('small','caution',Locale.t('timer.uncertain_calendar')));
     if(info.departureWarning)out.append(node('small','caution',Locale.t(info.departureWarning)));
     if(info.todayOff)out.append(node('small','caution',formatted('monthDay',info.today)+' · '+infoWords('offToday')));
-    if(info.uniform)out.append(node('small','uniform-notice',Locale.t(info.uniform==='today'?'app.uniformToday':'app.uniformAdvance')));
+    if(info.uniform)out.append(node('small','uniform-notice',(info.uniform==='today'&&day.date!==info.today?formatted('monthDay',info.today)+' · ':'')+Locale.t(info.uniform==='today'?'app.uniformToday':'app.uniformAdvance')));
     if(info.unknownPlan){const plan=uxPlan(day);if(plan)out.prepend(plan);}
     return out;
   }
@@ -6390,18 +6505,27 @@ globalThis.Editor = (() => {
   }
   function freeDay(day){
     const block=node('div','non-school',(day.labelKey&&(!day.uncertain||day.labelKey.startsWith('calendar.rule.')||day.labelKey==='day.event')?Locale.display(day.labelKey):day.label)||(day.kind==='event'?Locale.display('day.event'):Locale.t('day.off')));
-    block.dataset.schoolKind=semanticDate(day.date).kind;
+    block.dataset.schoolKind=day.kind==='off'&&day.events.length?semanticDate(day.date).dayKind:semanticDate(day.date).kind;
     if(adultContext()&&!adultKnown(day))return node('div','non-school','');
     if(day.eventTime)block.append(node('small','',day.eventTime));
     return block;
   }
 
+  function appendDayEvents(parent,day){
+    for(const e of day.events){
+      const block=node('div','non-school',e.labelKey?Locale.display(e.labelKey):e.label||Locale.display('day.event'));
+      block.dataset.schoolKind='event';block.dataset.eventId=e.id;
+      block.append(node('small','',eventRange(e)+(e.time&&day.date===e.date?' · '+e.time:'')));
+      parent.append(block);
+    }
+  }
   function dayContent(day) {
     const frag=document.createDocumentFragment();
     if(preparing())return preparationContent(day);
     const prepare=false;
+    appendDayEvents(frag,day);
     if(day.kind==='lessons'||day.lessons.length) {
-      if(day.kind!=='lessons')frag.append(freeDay(day));
+      if(day.kind!=='lessons'&&!(day.kind==='event'&&day.events.length))frag.append(freeDay(day));
       const slots=node('div','lesson-list'),map=new Map(day.lessons.map(l=>[l.slot,l]));
       const first=day.lessons[0]?.slot,last=day.lessons.at(-1)?.slot;
       for(const slot of Model.positions){
@@ -6409,7 +6533,7 @@ globalThis.Editor = (() => {
         else if(day.date>=clock.today&&day.kind==='lessons'&&slot>first&&slot<last){const gap=lessonCard(day,null,slot,false,false);gap.dataset.gap='';slots.append(gap);}
       }
       frag.append(slots);
-    } else if(!adultContext()||adultKnown(day))frag.append(freeDay(day));
+    } else if((!adultContext()||adultKnown(day))&&!(day.kind==='event'&&day.events.length))frag.append(freeDay(day));
     return frag;
   }
   const restoreContextSurface=()=>{},focusContextSurface=()=>{},showContextSurface=()=>{},refreshContextNotice=()=>{};
@@ -6422,11 +6546,12 @@ globalThis.Editor = (() => {
       const col=node('section','week-col');col.setAttribute('aria-label',cap(formatted('date',day.date)));
       col.append(dayButton(day.date,true));
       const list=node('div','lesson-list');
+      appendDayEvents(list,day);
       if(day.kind==='lessons'||day.lessons.length) {
         if(day.kind==='off')list.append(freeDay(day));
         const map=new Map(day.lessons.map(l=>[l.slot,l]));
         for(const slot of slots)list.append(lessonCard(day,map.get(slot),slot,false,true));
-      } else if(!adultContext()||adultKnown(day))list.append(freeDay(day));
+      } else if((!adultContext()||adultKnown(day))&&!(day.kind==='event'&&day.events.length))list.append(freeDay(day));
       col.append(list);grid.append(col);
     }
     const frag=document.createDocumentFragment();frag.append(grid);
@@ -6558,6 +6683,7 @@ globalThis.Editor = (() => {
     clock=next;
     if(preparationDate!==null&&(adultContext()||view()!=='day'||!canPrepare(resolved(preparationDate),next))){preparationDate=null;if(selected===autoDate(next))selection='auto';}
     if(!selected||selection==='auto'&&!preparing()&&!Editor.contextualActive())selected=autoDate(clock);
+    if(selection==='auto')rememberReloadDate(null);
   }
   // WEATHER04: owner-authorized live Open-Meteo on HTTPS, including deployment mirrors.
   // MET Norway remains disabled; its direct-browser policy is not qualified.
@@ -6633,7 +6759,7 @@ globalThis.Editor = (() => {
     if(view()==='day'){
       const toolbar=dayToolbar(day,info),note=noteSurface(selected);body.append(navDays(days),renderJump(info.jump));
       if(info.preparing){body.append(toolbar,dayContent(day));}
-      else{const core=node('section','day-core');core.append(toolbar,dayContent(day));body.append(core);const unresolved=unresolvedLessonNote(day);if(unresolved)body.append(unresolved);if(note)body.append(note);else if(!adultContext()){const memo=Memo.at(state,selected);if(memo){const line=node('div','student-day-note');line.append(icon('note'),node('span','',memo.text));body.append(line);}}if(adultContext()&&noteUndo.length)body.append(undoSurface());if(info.preparation)body.append(preparationEntry());const upcoming=upcomingSurface(info),entry=upcomingEntry(info);if(upcoming)body.append(upcoming);if(entry&&upcoming)core.before(entry);const zone=dayActionSurface(day);if(zone)body.append(zone);}
+      else{const core=node('section','day-core');core.tabIndex=-1;core.append(toolbar,dayContent(day));body.append(core);const unresolved=unresolvedLessonNote(day);if(unresolved)body.append(unresolved);if(note)body.append(note);else if(!adultContext()){const memo=Memo.at(state,selected);if(memo){const line=node('div','student-day-note');line.append(icon('note'),node('span','',memo.text));body.append(line);}}if(adultContext()&&noteUndo.length)body.append(undoSurface());if(info.preparation)body.append(preparationEntry());const upcoming=upcomingSurface(info),entry=upcomingEntry(info);if(upcoming)body.append(upcoming);if(entry&&upcoming)core.after(entry);const zone=dayActionSurface(day);if(zone)body.append(zone);}
     }
     else {body.append(renderJump(info.jump),weekContent(days));}
     children.push(body);
@@ -6893,7 +7019,7 @@ globalThis.Editor = (() => {
       if(a==='probe-lesson'&&c)return openInline(c.dataset.date,+c.dataset.slot,id||Memo.at(state,c.dataset.date,+c.dataset.slot)?.id||null);
       if(a==='probe-day')return openInline(selected,null,id||null);
     }
-    if(target.dataset.action==='upcoming-back'){const b=root.querySelector('[data-action=upcoming]');if(b){b.focus({preventScroll:true});b.scrollIntoView({block:'start'});}return;}
+    if(target.dataset.action==='upcoming-back'){const core=root.querySelector('.day-core');if(core){core.focus({preventScroll:true});core.scrollIntoView({block:'start'});}return;}
     if(target.dataset.action==='upcoming'){const h=root.querySelector('#day-upcoming-heading');if(h){h.focus({preventScroll:true});h.scrollIntoView({block:'start'});}return;}
     if(target.dataset.action==='statistics')return openStatistics();
     if(target.dataset.action==='view')return activateView();
@@ -7388,7 +7514,7 @@ function statAdult06Reflow(root,numbers,unit){
     const counts=Object.fromEntries(Locale.subjectIds.map(id=>[id,{...(p.year.subjectCounts?.[id]||{past:0,total:0})}]));
     const row=p.days.find(x=>x.today);if(row&&!row.uncertain&&!row.completed&&row.lessonCount){
       const local=Model.localNow(instant),day=Model.resolve(state,CALENDAR,row.date);
-      for(const lesson of day.lessons.filter(x=>!x.canceled&&x.end&&x.end<=local.clock))if(counts[lesson.subject])counts[lesson.subject].past++;
+      for(const lesson of day.lessons.filter(x=>!x.canceled&&x.start&&x.end&&x.end<=local.clock))if(counts[lesson.subject])counts[lesson.subject].past++;
     }
     return counts;
   }
@@ -7436,7 +7562,7 @@ function statAdult06Reflow(root,numbers,unit){
     applyPresentation();syncStorageWarning();
     const lang=Locale.current,profile=Locale.school;
     let changed=!c.snapshot||c.state!==state||c.snapshot.asOf.date!==local.today;
-    if(!changed){const row=c.snapshot.days.find(d=>d.today);if(row&&!row.uncertain&&row.lessonCount){const d=resolved(local.today),active=d.lessons.filter(l=>!l.canceled);changed=(Model.lessonCompletion(d,active,local.clock)!==null)!==c.snapshot.asOf.dayCompleted;}}
+    if(!changed){const row=c.snapshot.days.find(d=>d.today);if(row&&!row.uncertain&&row.lessonCount){const d=resolved(local.today),active=d.lessons.filter(l=>!l.canceled);changed=(Model.lessonIntervalEnded(active,local.clock))!==c.snapshot.asOf.dayCompleted;}}
     if(changed){c.snapshot=Model.yearStatistics(state,CALENDAR,instant);c.state=state;}
     let lessonChanged=false;if(!adultContext()){const counts=pupilLessonCounts(c.snapshot,instant),key=Object.values(counts).map(x=>x.past).join(',');lessonChanged=c.pupilLessonKey!==key;c.pupilLessonKey=key;}
     if(changed||lessonChanged||c.lang!==lang||c.profile!==profile){c.lang=lang;c.profile=profile;renderStatistics(c.snapshot);}
@@ -8491,3 +8617,4 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 -->
 </body>
 </html>
+<style>body .shell-head .view-pair{display:flex!important;background:#ededed!important;padding:2px!important;gap:2px!important;border-radius:999px!important;align-items:stretch}body .shell-head .view-pair button{min-width:0!important;min-height:36px!important;padding:0 4px!important;flex:1!important;font-size:.875rem!important;font-weight:600!important;color:#5d5d5d!important;border-radius:999px!important;background:transparent!important;box-shadow:none!important}body .shell-head .view-pair button[aria-pressed=true]{background:#fff!important;color:#0d0d0d!important;box-shadow:0 1px 4px -1px #0003!important}:root[data-theme=dark] body .shell-head .view-pair{background:#0d0d0d!important}:root[data-theme=dark] body .shell-head .view-pair button{color:#bcbcbc!important}:root[data-theme=dark] body .shell-head .view-pair button[aria-pressed=true]{background:#303030!important;color:#f5f5f5!important}</style><script>document.addEventListener('keydown',e=>{let b=e.target.closest('.mk-choice:not(.mk-list) button,.view-pair button');if(!b||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;let a=[...b.parentElement.querySelectorAll('button')],i=e.key==='Home'?0:e.key==='End'?a.length-1:a.indexOf(b)+(e.key==='ArrowLeft'?-1:1);e.preventDefault();if(!a[i])return;let cls=b.closest('.view-pair')?'.view-pair':'.mk-choice:not(.mk-list)',index=[...document.querySelectorAll(cls)].indexOf(b.parentElement);a[i].click();requestAnimationFrame(()=>document.querySelectorAll(cls)[index]?.querySelectorAll('button')[i]?.focus({preventScroll:true}))})</script><style>body .shell-head .view-pair button{width:38px!important;height:36px!important;display:grid;place-items:center}.view-pair svg{width:20px;height:20px}</style>
