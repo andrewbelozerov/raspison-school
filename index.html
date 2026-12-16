@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-UI-05-R5.13">
+<meta name="schedule-release" content="SCHOOL-UI-05-R5.14">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1310,7 +1310,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-UI-05-R5.13"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-UI-05-R5.14"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -3446,7 +3446,8 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({menuControl,firstCont
 </style>
 <style id="stat-integrate01">
 /* STAT-INTEGRATE01: adult-only illustration layer; shared DT02 surface and subject hues. */
-#year-statistics .stat-r2{--sr-base:#8d8d8d;--sr-gap:#c6c6c6;--sr-math:#54779d;--sr-math-gap:#dbe5f1;--sr-math-ink:#ffffff;--sr-math-gap-ink:#263c54;}#year-statistics .stat-r2{display:grid;}#year-statistics .stat-r2{gap:2rem;}#year-statistics .stat-r2{padding-block-end:1rem;}
+:root[data-theme=dark] #year-statistics .stat-r2{--sr-math:#344c69;--sr-math-gap:#6686a5;--sr-math-ink:#e0e9f3;--sr-math-gap-ink:#111d29;--sr-dot:#6686a5;--sr-dot-extra:#344c69;}
+#year-statistics .stat-r2{--sr-base:#8d8d8d;--sr-gap:#c6c6c6;--sr-math:#d9e4ef;--sr-math-gap:#8caac6;--sr-math-ink:#344d65;--sr-math-gap-ink:#263e55;--sr-dot:#8caac6;--sr-dot-extra:#d9e4ef;}#year-statistics .stat-r2{display:grid;}#year-statistics .stat-r2{gap:2rem;}#year-statistics .stat-r2{padding-block-end:1rem;}
 #year-statistics .stat-r2 :is(h2,h3,p):where(:not([data-control-part="radio"])){margin:0;}
 #year-statistics .stat-r2 .sr-section{display:grid;}#year-statistics .stat-r2 .sr-section{gap:.75rem;}#year-statistics .stat-r2 .sr-section{min-width:0;}
 #year-statistics .stat-r2 .sr-hero{font-variant-numeric:tabular-nums;}#year-statistics .stat-r2 .sr-hero{letter-spacing:normal;}#year-statistics .stat-r2 .sr-caption,#year-statistics .stat-r2 .sr-delta{color:var(--dg-color-secondary);}
@@ -3472,7 +3473,7 @@ if(secure)persist();window.RaspisonDelivery=Object.freeze({menuControl,firstCont
 #year-statistics .stat-r2 .sr-rank-value{font-variant-numeric:tabular-nums;}#year-statistics .stat-r2 .sr-rank-value{flex-shrink:0;}#year-statistics .stat-r2 .sr-rank-value{color:var(--dg-color-secondary);}
 #year-statistics .stat-r2 .sr-rank-bar{height:.75rem;}#year-statistics .stat-r2 .sr-rank-bar{border-radius:.5rem;}#year-statistics .stat-r2 .sr-rank-bar{background:var(--sr-subject,var(--sr-base));}
 #year-statistics .stat-r2 .sr-dots{display:grid;}#year-statistics .stat-r2 .sr-dots{grid-template-columns:repeat(16,minmax(0,1fr));}#year-statistics .stat-r2 .sr-dots{gap:.16rem;}
-#year-statistics .stat-r2 .sr-dots>span:where(:not([data-control-part="chevron"])){height:.85rem;}#year-statistics .stat-r2 .sr-dots>span:where(:not([data-control-part="chevron"])){border-radius:.2rem;}
+#year-statistics .stat-r2 .sr-dots>span{background:var(--sr-dot);}#year-statistics .stat-r2 .sr-dots>span.sr-extra{background:var(--sr-dot-extra);}#year-statistics .stat-r2 .sr-dots>span:where(:not([data-control-part="chevron"])){height:.85rem;}#year-statistics .stat-r2 .sr-dots>span:where(:not([data-control-part="chevron"])){border-radius:.2rem;}
 #year-statistics .stat-r2 .sr-lesson-track{display:flex;}#year-statistics .stat-r2 .sr-lesson-track{gap:.2rem;}#year-statistics .stat-r2 .sr-lesson-track{min-width:0;}
 #year-statistics .stat-r2 .sr-lesson{flex:1;}#year-statistics .stat-r2 .sr-lesson{min-width:0;}#year-statistics .stat-r2 .sr-lesson{display:grid;}#year-statistics .stat-r2 .sr-lesson{place-items:center;}#year-statistics .stat-r2 .sr-lesson{border-radius:.5rem;}#year-statistics .stat-r2 .sr-lesson{min-height:2rem;}#year-statistics .stat-r2 .sr-lesson{font-variant-numeric:tabular-nums;}#year-statistics .stat-r2 .sr-lesson{overflow:hidden;}
 
