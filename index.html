@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-UI-05-R5.15">
+<meta name="schedule-release" content="SCHOOL-UI-05-R5.16">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1310,7 +1310,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-UI-05-R5.15"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-UI-05-R5.16"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -4748,6 +4748,7 @@ const Model = (() => {
   }
   function departureMessage(day,clock,minute){
     if(!day.departurePlan.effectiveTime||clock>day.departure)return null;
+    if(day.kind==='lessons'&&minute<420)return {kind:'departure_at',target:day.departure};
     return clock===day.departure?{kind:'leave',target:day.departure}:startMessage('departure',day.departure,minute);
   }
   function preparation(state,calendar,out,phase){
@@ -5978,7 +5979,7 @@ globalThis.Editor = (() => {
     if(eventUncertainty){message={kind:'departure_at',target:day.departurePlan.effectiveTime};reason='event-departure-with-uncertainty';}
     // Keep facts and operative countdown independent of calendar perspective.
     if(dayView&&!prep&&adult&&day.date===ctx.today&&ctx.phase==='after'&&known){message={kind:'none'};reason='routine-not-needed';}
-    if(dayView&&!prep&&day.date===ctx.today&&message.kind==='departure'&&message.amount>60)message={kind:'departure_at',target:message.target};
+    if(dayView&&!prep&&day.date===ctx.today&&message.kind==='departure'&&(day.kind==='lessons'?ctx.clock<'07:00':message.amount>60))message={kind:'departure_at',target:message.target};
     const jump=!prep&&!visible?{date:ctx.today,action:'jump'}:null,plan=day.departurePlan;
     const departureEdit=false;
     if(!trusted){message={kind:'none'};reason='unverified';}
