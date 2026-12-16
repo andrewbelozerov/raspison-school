@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-UI-05-R5.14">
+<meta name="schedule-release" content="SCHOOL-UI-05-R5.15">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1310,7 +1310,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-UI-05-R5.14"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-UI-05-R5.15"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -2942,7 +2942,7 @@ function showMenu(forceFallback=false,focusKey=null,feedback=''){
  const info=durationInfo(s),du=field(b,mt(5),'clock','duration',dOptions(info,info.value),info.value,v=>{if(v==='other'){const panel=customDuration(c,b,du,info,info.value,x=>mSave(c,'duration',x),()=>showMenu(false,'duration'));lockDraft(c,panel,()=>showMenu(false,'duration'));}else if(v)mSave(c,'duration',v);});if(!info.max){du.s.disabled=true;b.append(node('p',mt(42),'m-note'));}
  field(b,mt(6),'numbers','num',[['school','0, 1, 2…'],['student','1, 2, 3…']],pref.numbering||'school',v=>mSave(c,'num',v));
  function go(target){if(!mIsOwner(c)||mLocked(c)||c.dirty)return;c.d.close();app.menuRoute(target);}
- if(pref.adultMode){r.append(mlink(mt(14),'calendar',()=>go('calendar'),'calendar'),mlink(mt(15),'chart',()=>go('year'),'year'));}else{r.append(mlink(mt(12),'calendar',()=>go('year'),'year'));if(app.hasSubjects())r.append(mlink(mt(13),'chart',()=>go('subjects'),'subjects'));}
+ r.append(mlink(mt(14),'calendar',()=>go('calendar'),'calendar'));if(pref.adultMode){r.append(mlink(mt(15),'chart',()=>go('year'),'year'));}else{r.append(mlink(mt(12),'calendar',()=>go('year'),'year'));}if(app.hasSubjects())r.append(mlink(mt(13),'chart',()=>go('subjects'),'subjects'));}
  if(secure){z.append(mlink(mt(16)==='Поделиться'?'Поделиться приложением':mt(16),'share',()=>showShare(false,()=>showMenu(false,'share')),'share','child'));if(routeNow()!=='standalone'){const i=mlink(routeNow()==='manual'?t('howInstall'):mt(48),'download',()=>install(false,()=>showMenu(false,'install')),'install',routeNow()==='manual'?'child':'command');i.dataset.menuInstall='';z.append(i);}}
  if(!z.children.length)z.remove();const foot=node('footer',null,'m-footer');foot.className='family-sign';foot.innerHTML='<span>UI-05</span><span>Matthew <b>EDU</b></span>';p.append(status,foot);
  const d=menuDialog('Расписон',p,'root');if(!d)return;c=mContext(d,p,status);language.bindRegister();if(focusKey)d.querySelector('[data-field="'+focusKey+'"],[data-menu-key="'+focusKey+'"]')?.focus({preventScroll:true});return d;
@@ -5297,7 +5297,7 @@ globalThis.Editor = (() => {
   }
   // CAL02 macro projection. One read-only calendar surface, shared Editor lifecycle.
   function month(date){
-    if(dialog.open||!state().preferences.adultMode)return;
+    if(dialog.open)return;
     const bounds=calendar();const start=bounds.start,end=bounds.end;
     if(!Model.validDate(start)||!Model.validDate(end)||start>end)return;
     const inPeriod=d=>Model.validDate(d)&&d>=start&&d<=end;
@@ -5312,7 +5312,7 @@ globalThis.Editor = (() => {
     const btn=(label,fn,cls,name)=>{const b=safe(button(label,fn,cls));if(name)b.setAttribute('aria-label',name);return b;};
     const arrow=(key,fn,cls,label)=>{const b=btn('',fn,cls,label);b.innerHTML=MACRO_ICONS[key];return b;};
     const focus=n=>{if(n?.isConnected&&!n.disabled)n.focus({preventScroll:true});};
-    const current=()=>dialog.open&&planning===p&&state().preferences.adultMode&&!app.isSaving();
+    const current=()=>dialog.open&&planning===p&&!app.isSaving();
     const today=app.getToday(),cache=new Map(),boundaries=new Map(),unknownMonths=new Set();
     let yearView=false,saved=null,closed=false,raf=0;
     const iso=(y,m)=>String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-01';
@@ -7312,7 +7312,7 @@ function statAdult06Reflow(root,numbers,unit){
     get revision(){return revision},commitMenu:(next,expected,setup)=>commit(next,'',expected,setup),readMenu:async owner=>{const result=await reconcileRead(owner);if(result)applyPresentation();return result;},
     menuAllowed:()=>!commitBusy&&!Editor.contextualActive()&&!statsContext&&!Editor.isPlanning()&&!document.querySelector('dialog[open]:not(.ds04-dialog)'),
     menuClosed:(key)=>{if(!document.querySelector('dialog[open]')&&!statsContext){timedRefresh();restoreLogicalFocus(key||'[data-action="settings"]');}},
-    menuRoute:target=>{if(target==='calendar'){if(adultContext()){restoreLogicalFocus('[data-action=settings]');Editor.month(selected);}}else openStatistics(true,target==='subjects');},
+    menuRoute:target=>{if(target==='calendar'){restoreLogicalFocus('[data-action=settings]');Editor.month(selected);}else openStatistics(true,target==='subjects');},
     hasSubjects:()=>!!Model.yearStatistics(state,CALENDAR,now()).year.subjectCounts,
     introFacts:()=>{const p=Model.yearStatistics(state,CALENDAR,now()),counts=p.year.subjectCounts?pupilLessonCounts(p,now()):null;let hours=null;try{const d=statResolvedStudyTime(p,state,CALENDAR);if(d.status==='complete'&&d.unit==='minutes'&&p.coverage.start==='2026-09-15'&&p.coverage.end==='2027-06-15'&&d.total&&d.rows.some(r=>r.id==='math')&&d.rows.length>=5)hours=Math.round(d.total/60);}catch{}return {hours,wait:p.nextBreak.waitStatus==='known'?p.nextBreak.schoolDaysRemaining:null,days:p.year.status==='known'?p.year.days?.remaining:null,past:counts?Object.values(counts).reduce((a,v)=>a+v.past,0):null,rest:p.nextBreak.intervalStatus==='known'?p.nextBreak.restDays:null};},get state(){return state},get today(){return clock.today},get selectedDate(){return selected},get viewMode(){return view()},get preparationDate(){return preparationDate}};
   Editor.init({reconcileRead,refreshAfterRead:()=>{if(!ownsPresentation())refresh();else{pending=true;refreshContextNotice();}},restoreContextSurface,focusContextSurface,showContextSurface,refreshContextNotice,clearContextFeedback:settled=>{notice.textContent='';if(settled&&saveError&&warningError===saveError&&!storageIssue){warningKey=null;warningError=null;warning=null;}syncStorageWarning();},endContext:(success,key)=>{applyPresentation();refresh();restoreLogicalFocus(key||'[data-action=edit-schedule]');},contextAnchor:(date,slot)=>{if(date!==selected||view()!=='day')return null;const anchor=slot!=null?(root.querySelector(`.lesson-list>[data-date="${date}"][data-slot="${slot}"]`)||root.querySelector('.day-toolbar')):root.querySelector('.day-overflow-zone')||root.querySelector('.non-school')||root.querySelector('.lesson-list')||root.querySelector('.day-toolbar');return anchor?.closest('.day-core[hidden]')||anchor;},getState:()=>state,getRevision:()=>revision,hasStorageIssue:()=>!!storageIssue,monthCell,monthSummary,selectFromMonth:date=>{scheduleView='day';choose(date);},commit,syncWarning:syncStorageWarning,isSaving:()=>commitBusy,getSaveError:()=>saveError,getCalendar:()=>CALENDAR,getContext:()=>Model.context(state,CALENDAR,now()),getToday:()=>Model.context(state,CALENDAR,now()).today,selectDate:choose,announce,focusKey,
