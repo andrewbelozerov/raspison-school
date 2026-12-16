@@ -6,7 +6,7 @@
 <meta name="theme-color" content="">
 <meta name="color-scheme" content="light dark">
 <title data-i18n="app.title">Расписон</title>
-<meta name="schedule-release" content="SCHOOL-UI-05-R5.17">
+<meta name="schedule-release" content="SCHOOL-UI-05-R5.18">
 <meta property="og:type" content="website"><meta property="og:title" content="Расписон — школьное расписание"><meta property="og:description" content="6 класс · 2026/27. Расписание на день и неделю, время выхода, подготовка к урокам и учебная статистика.">
 <style id="design-foundation">
 /* GENERATED DESIGN FOUNDATION: edit canonical.json, then build.py. */
@@ -1310,7 +1310,7 @@ const Design=Object.freeze({
 :root[data-ux-context=C] #app .uxr1-weather-point{white-space:normal;flex-wrap:wrap;max-width:100%;}
 #app .day-weather-caption{font-size:.875rem;color:var(--r2-muted);overflow-wrap:anywhere;}
 </style>
-<meta name="ds04-release" content="SCHOOL-UI-05-R5.17"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
+<meta name="ds04-release" content="SCHOOL-UI-05-R5.18"><meta name="robots" content="noindex,nofollow"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon-db3c7a6275e9.png"><link rel="icon" href="./icons/favicon-32-f44a7926e69d.png"><style id="ds04-delivery">/* Delivery controls only; existing Carbon semantic tokens. */
 
 @media(max-height:480px){:root{--dg-rhythm-section:var(--dg-rhythm-item);--dg-rhythm-module:var(--dg-rhythm-item);}}
 
@@ -3948,7 +3948,7 @@ body:has(.menu04-surface[data-menu04=intro][open]) #app{visibility:hidden;}
 
 /* Narrow child screens: recover horizontal space before breaking or shrinking a heading. */
 @media(max-width:340px){
-.schedule-dialog.ds04-dialog.menu04-surface:is([data-menu04=share],[data-menu04=install]){width:min(calc(100% - 8px),350px);padding-inline:8px;}
+
 }
 @container(max-width:9rem){.menu04-surface[data-menu04=install] .ds04-step{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}.menu04-surface[data-menu04=install] .ds04-step span:last-child{min-width:0}}
 
@@ -4098,7 +4098,7 @@ class Install extends HTMLElement{
  }}
 customElements.define('m-install',Install)
 })();</script><style>
-body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root]{position:fixed!important;inset:calc(12px + env(safe-area-inset-top,0px)) 0 auto!important;margin:0 auto!important;width:min(350px,100vw - 24px)!important;max-width:none!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important;padding:10px 16px 12px!important;overflow:auto!important;overscroll-behavior:contain;border:1px solid #8884!important;border-radius:18px!important;z-index:1005!important;box-shadow:0 12px 36px #0002!important;transform:none!important;display:block!important}
+body dialog.schedule-dialog.ds04-dialog.menu04-surface[open]:not([data-menu04=intro]){position:fixed!important;inset:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px),calc(50vw - 252px)) auto auto!important;margin:0!important;width:min(350px,calc(100vw - max(12px,env(safe-area-inset-left,0px)) - max(12px,env(safe-area-inset-right,0px),calc(50vw - 252px))))!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;box-sizing:border-box!important;padding:10px 16px 12px!important;overflow:auto!important;overscroll-behavior:contain;border:1px solid #8884!important;border-radius:18px!important;z-index:1005!important;box-shadow:0 12px 36px #0002!important;transform:none!important;display:block!important}
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root], body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(button,select,h2,span,div){font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif!important}
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.main-title,.ed-head){display:flex!important;align-items:center!important;min-height:48px!important;margin:0 0 16px!important;padding:0!important}
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.main-title,.ed-head) h2{flex:1;font-weight:500!important;font-size:1.375rem!important;line-height:1.25!important;letter-spacing:-.02em!important;margin:0!important;text-align:left!important;color:inherit!important}
@@ -4109,8 +4109,8 @@ body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .family-sign spa
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .family-sign b{border-left:1px solid #8889;padding-left:7px;margin-left:4px}
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] button:not(.ed-icon){font-size:1rem!important}
 
-body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root]::backdrop{background:rgb(0 0 0 / 46%)!important}
-body:has(dialog[open][data-menu04=root]) .shell-head{visibility:hidden}
+body dialog.schedule-dialog.ds04-dialog.menu04-surface[open]:not([data-menu04=intro])::backdrop{background:rgb(0 0 0 / 46%)!important}
+body:has(dialog.menu04-surface[open]:not([data-menu04=intro])) .shell-head{visibility:hidden}
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root]{--m-target:44px}
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.ed-body,.ds04-panel){gap:24px!important}
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .m-section{gap:8px!important;padding-top:0!important}
@@ -4119,7 +4119,7 @@ body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] :is(.m-row,.m-li
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .m-label{margin:0 0 4px!important}
 body dialog.schedule-dialog.ds04-dialog[open][data-menu04=root] .m-status:empty{display:none}
 .shell-head .head-tools{margin-inline-start:auto}
-</style><style>@media(max-width:600px){body .shell-head:has(.ds04-menu-control){min-height:calc(52px + var(--safe-top))!important;padding-right:max(16px,var(--safe-right))!important}}</style><style>@media(max-width:960px){body .shell-head:has(.ds04-menu-control){min-height:calc(52px + var(--safe-top))!important;padding-right:max(16px,var(--safe-right),50vw - 264px)!important}}</style><style>body dialog.menu04-surface:is([data-menu04=share],[data-menu04=install]){width:min(350px,100vw - 24px)!important;min-width:0!important;max-width:calc(100vw - 24px)!important}</style><style>family-link{display:grid;gap:16px;min-width:0;color:inherit;font:16px/1.4 Arial,sans-serif}
+</style><style>@media(max-width:600px){body .shell-head:has(.ds04-menu-control){min-height:calc(52px + var(--safe-top))!important;padding-right:max(16px,var(--safe-right))!important}}</style><style>@media(max-width:960px){body .shell-head:has(.ds04-menu-control){min-height:calc(52px + var(--safe-top))!important;padding-right:max(16px,var(--safe-right),50vw - 264px)!important}}</style><style></style><style>family-link{display:grid;gap:16px;min-width:0;color:inherit;font:16px/1.4 Arial,sans-serif}
 family-link>div{display:flex;gap:8px}
 body family-link :is(button,a){display:flex;align-items:center;justify-content:center;flex:1;min-width:0;padding:6px 2px;border-radius:24px;border:1px solid var(--edge-link,#aaa);color:inherit;background:transparent;font:16px/1.3 Arial,sans-serif;text-decoration:none;min-height:48px;cursor:pointer;box-sizing:border-box}
 body family-link>button{border:0;color:var(--muted,#626262)}
